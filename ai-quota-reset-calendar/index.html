@@ -62,6 +62,62 @@
   .footer-links a { text-decoration: none; font-weight: var(--font-weight-medium); }
   .muted { color: var(--color-text-secondary); font-size: var(--font-size-14); }
   [hidden] { display: none !important; }
+  /* Calendar semantic tokens (page-local; fall back if tokens.css lacks status/chart tokens) */
+  :root {
+    --cal-soon: var(--status-danger, #b3261e); --cal-soon-bg: var(--status-danger-bg, #fbeae8);
+    --cal-week: var(--status-warning, #8a5a00); --cal-week-bg: var(--status-warning-bg, #fff1dc);
+    --cal-later: #005a8f; --cal-later-bg: #e3f0f8;
+    --cal-forecast: #5b3a8e; --cal-forecast-bg: #f0eaf9;
+    --cal-muted: #47525c; --cal-muted-bg: #e9edee;
+  }
+  details.detail-data { margin: var(--space-48) 0; }
+  details.detail-data > summary { cursor: pointer; font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-20); padding: var(--space-16); border: 1px solid var(--color-border);
+    border-radius: var(--radius-card); background: var(--color-surface); }
+  .cal { font-variant-numeric: tabular-nums; margin: var(--space-24) 0; }
+  .cal h2 { margin-top: var(--space-32); }
+  .cal-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: var(--space-8); margin: var(--space-16) 0; }
+  .cal-card { border: 1px solid var(--color-border); border-left: var(--space-4) solid var(--cal-later);
+    border-radius: var(--radius-card); background: var(--color-surface); padding: var(--space-12); font-size: var(--font-size-14); }
+  .cal-card.soon { border-left-color: var(--cal-soon); } .cal-card.week { border-left-color: var(--cal-week); }
+  .cal-card.forecast { border-left-color: var(--cal-forecast); border-left-style: dashed; }
+  .cal-card b { display: block; font-size: var(--font-size-16); }
+  .cal-card .when { color: var(--color-text-secondary); }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin: var(--space-24) 0 var(--space-12); }
+  .cal-head h3 { margin: 0; font-size: var(--font-size-20); }
+  .cal-nav { white-space: nowrap; font: inherit; min-height: 40px; padding: var(--space-8) var(--space-12); cursor: pointer;
+    border: 1px solid var(--color-border); border-radius: var(--radius-control, 8px);
+    background: var(--color-surface); color: var(--color-text); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-4); }
+  .cal-dow { text-align: center; font-size: var(--font-size-12); color: var(--color-text-secondary); padding: var(--space-4) 0; }
+  .cal-cell { min-height: 92px; min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-control, 8px);
+    background: var(--color-surface); padding: var(--space-4); }
+  .cal-cell.out { opacity: .45; } .cal-cell.today { outline: 2px solid var(--color-accent-text); outline-offset: -2px; }
+  .cal-cell.selected { box-shadow: inset 0 0 0 2px var(--color-text); }
+  .cal-day { font: inherit; font-size: var(--font-size-14); font-weight: var(--font-weight-bold); border: 0;
+    background: none; color: var(--color-text); cursor: pointer; padding: var(--space-4); }
+  .chip { display: block; width: 100%; text-align: left; font: inherit; font-size: var(--font-size-12);
+    line-height: 1.3; margin: var(--space-4) 0 0; padding: var(--space-4); cursor: pointer;
+    border: 1px solid currentColor; border-radius: var(--radius-badge, 4px); overflow-wrap: anywhere; }
+  .chip.soon { color: var(--cal-soon); background: var(--cal-soon-bg); }
+  .chip.week { color: var(--cal-week); background: var(--cal-week-bg); }
+  .chip.later { color: var(--cal-later); background: var(--cal-later-bg); }
+  .chip.forecast { color: var(--cal-forecast); background: var(--cal-forecast-bg); border-style: dashed; }
+  .chip.muted-chip, .chip.reconciled { color: var(--cal-muted); background: var(--cal-muted-bg); }
+  .cal button:focus-visible, details.detail-data > summary:focus-visible { outline: var(--focus-ring, 2px solid var(--color-accent-text)); outline-offset: 2px; }
+  .cal-legend, .cal-unknown { display: flex; flex-wrap: wrap; gap: var(--space-8); margin: var(--space-12) 0; font-size: var(--font-size-12); }
+  .cal-legend .chip, .cal-unknown .chip { width: auto; cursor: default; margin: 0; }
+  .cal-detail { border: 1px solid var(--color-border); border-radius: var(--radius-card);
+    background: var(--color-surface); padding: var(--space-16); margin: var(--space-16) 0; }
+  .cal-detail ul { margin: var(--space-8) 0 0; padding-left: var(--space-24); }
+  @media (max-width: 560px) {
+    .cal-cell { min-height: 76px; padding: 2px; }
+    .cal-grid { gap: 2px; }
+    .cal .chip { font-size: 10px; padding: 2px; letter-spacing: 0; }
+    .cal-day { font-size: var(--font-size-12); padding: 2px; }
+    .cal-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cal-head h3 { font-size: var(--font-size-16); text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -81,6 +137,9 @@
   <p class="lede">AI 用到一半跳出「已達上限」，卻不知道要等到幾點、哪一天才恢復？各家的重置規則都不一樣：有的是固定時間、有的是滾動窗、有的是跟著你的訂閱日走。這一頁是 PlAIground Lab 用自己正在使用的帳號，逐池實測追蹤的結果，每週一對帳更新。</p>
   <div class="note"><strong>先講清楚：</strong>下面所有「重置時間」都是<strong>我方帳號的樣本</strong>，不是全球統一時間。你的重置時間取決於你的帳號、訂閱日與時區——每一節都附上「在哪裡看你自己的」步驟，請以你帳號內顯示的為準。</div>
 
+  <div data-calendar-root="zh"><p class="muted">正在讀取日曆…</p></div>
+
+  <details class="detail-data"><summary>詳細資料／對帳紀錄</summary>
   <h2>事件型重置預測（v2・預測層）</h2>
   <p>除了例行重置，供應商還會因為<strong>新模型發布、節日、活動或故障補償</strong>臨時重置或調升額度——這種「事件型重置」其實有跡可循。我們把歷次事件建成事件庫、用同類事件的歷史命中率（基率）推算每筆預測的成功機率，並在預測到期後逐筆公開對帳。</p>
   <div class="note"><strong>累計命中率：0/1（0%）</strong>（2026-12-10 對帳；命中 ✓／未命中 ✗ 逐筆標示，原始預測不刪改。未預先定義的「前後」不事後放寬來湊命中。）<br><strong>數據來源等級：</strong>xAI／Grok、Google（Gemini＋Antigravity）、Muse 系＝我方第一手追蹤；OpenAI、Anthropic＝公開訊號彙整。</div>
@@ -112,6 +171,8 @@
     <tbody data-usage-table="zh"><tr><td colspan="4">讀取中…</td></tr></tbody>
   </table></div>
   <p class="muted">公開樣本每週一對帳後更新，不是即時儀表板。時間已過或資料太舊時會標示「已過期／待更新」；「未知」代表來源沒有提供絕對重置時間，我們不推算。所有時間都是我方帳號樣本，不是全球統一時間。</p>
+
+  </details>
 
   <section class="pool"><h3>1. Gemini App（Google AI 訂閱）</h3><dl>
     <dt>重置機制</dt><dd>雙層。短窗是 <strong>5 小時滾動窗</strong>；長窗是<strong>週限</strong>，每週在逐帳號錨點重置，不是全世界統一週一。短窗時間很快就會過期，請特別留意下方的過期標示。</dd>
@@ -156,9 +217,9 @@
   </dl></section>
 
   <section class="pool"><h3>8. Google Antigravity</h3><dl>
-    <dt>重置機制</dt><dd>模型池有 <strong>5 小時／7 天滾動窗</strong>。目前唯讀來源能確認池狀態與讀取時間，但沒有提供可公開的絕對重置時間；本頁標未知，<strong>不借用 Gemini App 的時間</strong>。</dd>
-    <dt>看你自己的</dt><dd>在 Antigravity 的 quota／usage 顯示查看自己帳號的池狀態。</dd>
-    <dt>我方樣本</dt><dd data-usage-sample="zh:antigravity">讀取中…</dd>
+    <dt>重置機制</dt><dd><strong>2 個模型群組 × 5 小時／週窗</strong>：Gemini 群組與 Claude/GPT 群組各有 5 小時窗與週窗。唯讀的 <code>agy usage</code> 會回傳絕對重置時間；<strong>滿額時來源可能不回傳該窗的重置時間，本頁就標未知</strong>，<strong>不借用 Gemini App 的時間</strong>。</dd>
+    <dt>看你自己的</dt><dd>在 Antigravity 的 quota／usage 顯示，或以唯讀 <code>agy usage</code> 查看自己帳號四個窗的狀態。</dd>
+    <dt>我方樣本</dt><dd><div data-usage-sample="zh:antigravity_gemini_5h">讀取中…</div><div data-usage-sample="zh:antigravity_gemini_weekly">讀取中…</div><div data-usage-sample="zh:antigravity_3p_5h">讀取中…</div><div data-usage-sample="zh:antigravity_3p_weekly">讀取中…</div></dd>
   </dl></section>
 
   <h2>怎麼用這頁</h2>
@@ -171,6 +232,9 @@
   <p class="lede">Hit a usage cap mid-task and had no idea when it comes back? Every provider plays by different rules: fixed schedules, rolling windows, or your own subscription date. This page tracks the pools we actually use at PlAIground Lab, measured on our own accounts and reconciled on Mondays.</p>
   <div class="note"><strong>Important:</strong> every reset time below is a <strong>sample from our accounts</strong>, not a global schedule. Your reset depends on your account, subscription date and time zone — each section shows where to check your own.</div>
 
+  <div data-calendar-root="en"><p class="muted">Loading calendar…</p></div>
+
+  <details class="detail-data"><summary>Detailed data / reconciliation record</summary>
   <h2>Event-Reset Forecast (v2 prediction layer)</h2>
   <p>Beyond routine resets, providers also reset or raise quotas around <strong>new model launches, holidays, promotions and outage compensation</strong>. These event-driven resets follow patterns: we log past events, estimate each forecast from the historical hit rate (base rate) of similar events, and publicly reconcile every forecast after its date passes.</p>
   <div class="note"><strong>Cumulative hit rate: 0/1 (0%)</strong> (reconciled 2026-12-10; each hit ✓ / miss ✗ stays on record and original forecasts are never edited. An undefined “around” window is not widened after the fact to manufacture a hit.)<br><strong>Data source grade:</strong> xAI/Grok, Google (Gemini + Antigravity) and Muse pools = tracked first-hand by us; OpenAI and Anthropic = public-signal aggregation.</div>
@@ -202,6 +266,8 @@
     <tbody data-usage-table="en"><tr><td colspan="4">Loading…</td></tr></tbody>
   </table></div>
   <p class="muted">Public samples are reconciled and updated on Mondays; this is not a live dashboard. Times that have passed, or data that is too old, are marked “Expired / awaiting update.” “Unknown” means the source did not provide an absolute reset time, and we do not extrapolate. All times are samples from our accounts, not a global schedule.</p>
+
+  </details>
 
   <section class="pool"><h3>1. Gemini App (Google AI plans)</h3><dl>
     <dt>Mechanism</dt><dd>Two layers — a <strong>5-hour rolling window</strong> plus a <strong>weekly limit</strong> on an account-specific anchor, not a universal Monday. The short window expires quickly, so watch for the expiry label below.</dd>
@@ -246,9 +312,9 @@
   </dl></section>
 
   <section class="pool"><h3>8. Google Antigravity</h3><dl>
-    <dt>Mechanism</dt><dd>Model pools use <strong>5-hour / 7-day rolling windows</strong>. Our current read-only source confirms pool status and read time but provides no publishable absolute reset time, so this page says unknown and <strong>does not borrow Gemini App times</strong>.</dd>
-    <dt>Check yours</dt><dd>The quota/usage display in Antigravity for your own account.</dd>
-    <dt>Our sample</dt><dd data-usage-sample="en:antigravity">Loading…</dd>
+    <dt>Mechanism</dt><dd><strong>Two model groups × 5-hour / weekly windows</strong>: the Gemini group and the Claude/GPT group each have a 5-hour and a weekly window. The read-only <code>agy usage</code> command returns absolute reset times; <strong>when a window is full the source may not return its reset time, and this page then says unknown</strong> — it <strong>does not borrow Gemini App times</strong>.</dd>
+    <dt>Check yours</dt><dd>Antigravity's quota/usage display, or the read-only <code>agy usage</code> command, for all four windows on your account.</dd>
+    <dt>Our sample</dt><dd><div data-usage-sample="en:antigravity_gemini_5h">Loading…</div><div data-usage-sample="en:antigravity_gemini_weekly">Loading…</div><div data-usage-sample="en:antigravity_3p_5h">Loading…</div><div data-usage-sample="en:antigravity_3p_weekly">Loading…</div></dd>
   </dl></section>
 
   <h2>How to use this page</h2>
@@ -300,7 +366,11 @@
       muse_fleet: ['Muse／Fleet', '7 天滾動窗（逐帳號）'],
       colab: ['Colab（AI Pro）', '餘額制＋月入帳'],
       flow: ['Flow（AI Pro）', '月點制'],
-      antigravity: ['Google Antigravity', '5 小時／7 天滾動窗']
+      antigravity: ['Google Antigravity', '2 群組 × 5 小時／週窗'],
+      antigravity_gemini_5h: ['Antigravity Gemini・5 小時窗', '5 小時滾動窗'],
+      antigravity_gemini_weekly: ['Antigravity Gemini・週窗', '週窗'],
+      antigravity_3p_5h: ['Antigravity Claude/GPT・5 小時窗', '5 小時滾動窗'],
+      antigravity_3p_weekly: ['Antigravity Claude/GPT・週窗', '週窗']
     },
     en: {
       gemini_app_5h: ['Gemini App · 5-hour window', '5-hour rolling window'],
@@ -311,7 +381,11 @@
       muse_fleet: ['Muse / Fleet', '7-day rolling window (per account)'],
       colab: ['Colab (AI Pro)', 'Balance + monthly grant'],
       flow: ['Flow (AI Pro)', 'Monthly credits'],
-      antigravity: ['Google Antigravity', '5-hour / 7-day rolling windows']
+      antigravity: ['Google Antigravity', '2 groups × 5-hour / weekly windows'],
+      antigravity_gemini_5h: ['Antigravity Gemini · 5-hour', '5-hour rolling window'],
+      antigravity_gemini_weekly: ['Antigravity Gemini · weekly', 'Weekly window'],
+      antigravity_3p_5h: ['Antigravity Claude/GPT · 5-hour', '5-hour rolling window'],
+      antigravity_3p_weekly: ['Antigravity Claude/GPT · weekly', 'Weekly window']
     }
   };
   var COPY = {
@@ -371,6 +445,167 @@
     if (pool.status === 'no_reset' || value === c.unknown) return value + '（' + c.dataOld + '）';
     return c.expired + '（' + c.lastSeen + '：' + value + '）';
   }
+  var SHORT = {
+    zh: { gemini_app_5h:'Gemini 5h', gemini_app_weekly:'Gemini 週', gemini_api:'Gemini API', grok:'Grok',
+      grok_bot:'Grok Bot', muse_fleet:'Muse 區間', colab:'Colab', flow:'Flow', antigravity:'AGY',
+      antigravity_gemini_5h:'AGY·G 5h', antigravity_gemini_weekly:'AGY·G 週',
+      antigravity_3p_5h:'AGY·C/GPT 5h', antigravity_3p_weekly:'AGY·C/GPT 週' },
+    en: { gemini_app_5h:'Gemini 5h', gemini_app_weekly:'Gemini wk', gemini_api:'Gemini API', grok:'Grok',
+      grok_bot:'Grok Bot', muse_fleet:'Muse range', colab:'Colab', flow:'Flow', antigravity:'AGY',
+      antigravity_gemini_5h:'AGY·G 5h', antigravity_gemini_weekly:'AGY·G wk',
+      antigravity_3p_5h:'AGY·C/GPT 5h', antigravity_3p_weekly:'AGY·C/GPT wk' }
+  };
+  /* Must stay in sync with the forecast tables below. Dates are America/Phoenix calendar dates. */
+  var FORECASTS = [
+    { start:'2026-12-04', end:'2026-12-04', kind:'reconciled', prob:55,
+      short:{zh:'AGY 55% ✗',en:'AGY 55% ✗'},
+      title:{zh:'Google（Antigravity）例行（週末前）預測',en:'Google (Antigravity) routine pre-weekend forecast'},
+      note:{zh:'已對帳：✗ 未命中（2026-12-04 前後）。',en:'Reconciled: ✗ miss (around 2026-12-04).'} },
+    { start:'2026-12-24', end:'2026-12-26', kind:'window', prob:60,
+      short:{zh:'AGY 60%',en:'AGY 60%'},
+      title:{zh:'Google（Antigravity）節日（聖誕）預測',en:'Google (Antigravity) Christmas forecast'},
+      note:{zh:'預測窗口 2026-12-24～26，待對帳。',en:'Forecast window 2026-12-24–26, pending.'} },
+    { start:'2026-12-25', end:'2026-12-25', kind:'window', prob:40,
+      short:{zh:'Codex 40%',en:'Codex 40%'},
+      title:{zh:'OpenAI（Codex）節日（聖誕）預測',en:'OpenAI (Codex) Christmas forecast'},
+      note:{zh:'預測日 2026-12-25，待對帳。',en:'Forecast date 2026-12-25, pending.'} },
+    { start:'2026-12-25', end:'2026-12-31', kind:'window', prob:35,
+      short:{zh:'Claude 35%',en:'Claude 35%'},
+      title:{zh:'Anthropic（Claude）節日（聖誕–新年）預測',en:'Anthropic (Claude) Christmas–New Year forecast'},
+      note:{zh:'預測窗口 2026-12-25～31，待對帳。',en:'Forecast window 2026-12-25–31, pending.'} },
+    { start:'2026-12-31', end:'2026-12-31', kind:'deadline', prob:70,
+      short:{zh:'Claude 前 70%',en:'Claude by 70%'},
+      title:{zh:'Anthropic（Claude）任一事件型預測',en:'Anthropic (Claude) any event-driven forecast'},
+      note:{zh:'截止型：2026-12-31 前（只標截止日，不塗滿整月），待對帳。',en:'Deadline forecast: by 2026-12-31 (deadline day only, not a month-long window), pending.'} },
+    { start:'2026-12-31', end:'2026-12-31', kind:'deadline', prob:60,
+      short:{zh:'Grok Bot 前 60%',en:'Grok Bot by 60%'},
+      title:{zh:'xAI（Grok Bot）全體週用量重置預測',en:'xAI (Grok Bot) global weekly-usage reset forecast'},
+      note:{zh:'截止型：2026-12-31 前（只標截止日，不塗滿整月），待對帳。',en:'Deadline forecast: by 2026-12-31 (deadline day only, not a month-long window), pending.'} }
+  ];
+  var CAL = {
+    zh: { soon:'快重置', tz:'時間均為 America/Phoenix；例行時間是我方帳號樣本，預測不是保證。',
+      cal:'重置月曆', prev:'← 上月', next:'下月 →', dow:['日','一','二','三','四','五','六'],
+      unknown:'未知／待更新（不上曆）', detail:'點日期或標籤看該日詳情。', none:'這天沒有已排上的重置或預測。',
+      routine:'例行重置', forecast:'事件型預測', prob:'成功機率',
+      legend:[['soon','例行・48 小時內'],['week','例行・7 天內'],['later','例行・7 天後'],
+        ['forecast','預測（虛線＋%）'],['reconciled','已對帳 ✗／未知灰']],
+      today:'今天', tomorrow:'明天', hours:function(n){return '約 '+n+' 小時後';},
+      mins:function(n){return '約 '+n+' 分鐘後';}, days:function(n){return n+' 天後';},
+      month:function(y,m){return y+' 年 '+m+' 月';}, expiredTag:'已過期／待更新',
+      unknownTag:'未知', noResetTag:'無週期重置' },
+    en: { soon:'Resetting soon', tz:'All times America/Phoenix; routine times are our account samples, forecasts are not guarantees.',
+      cal:'Reset calendar', prev:'← Prev', next:'Next →', dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+      unknown:'Unknown / awaiting update (not on calendar)', detail:'Select a date or chip for that day’s details.', none:'No scheduled reset or forecast this day.',
+      routine:'Routine reset', forecast:'Event forecast', prob:'probability',
+      legend:[['soon','Routine · within 48h'],['week','Routine · within 7 days'],['later','Routine · over 7 days'],
+        ['forecast','Forecast (dashed + %)'],['reconciled','Reconciled ✗ / unknown grey']],
+      today:'Today', tomorrow:'Tomorrow', hours:function(n){return 'in ~'+n+'h';},
+      mins:function(n){return 'in ~'+n+' min';}, days:function(n){return 'in '+n+' days';},
+      month:function(y,m){return ['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]+' '+y;},
+      expiredTag:'expired / awaiting update', unknownTag:'unknown', noResetTag:'no periodic reset' }
+  };
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function phxKey(t){ return formatTime(t).slice(0,10); }
+  function keyMs(k){ var a=k.split('-').map(Number); return Date.UTC(a[0],a[1]-1,a[2]); }
+  function msKey(ms){ var d=new Date(ms); return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate()); }
+  function urgency(t, now){ var h=(t-now)/3600000; return h<=48?'soon':(h<=168?'week':'later'); }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
+  function countdown(t, now, lang){
+    var c=CAL[lang], dayDiff=Math.round((keyMs(phxKey(t))-keyMs(phxKey(now)))/86400000);
+    var diff=t-now;
+    if (diff < 3600000) return c.today+' · '+c.mins(Math.max(1,Math.round(diff/60000)));
+    if (diff <= 48*3600000) return (dayDiff===0?c.today:dayDiff===1?c.tomorrow:c.days(dayDiff))+' · '+c.hours(Math.round(diff/3600000));
+    return c.days(dayDiff);
+  }
+  function buildEvents(data, now, lang){
+    var events=[], off=[];
+    data.pools.forEach(function(pool){
+      var name=(LABELS[lang][pool.pool_id]||[pool.pool_id])[0];
+      var short=SHORT[lang][pool.pool_id]||pool.pool_id;
+      if (pool.status==='no_reset'){ off.push({short:short, tag:CAL[lang].noResetTag}); return; }
+      var t = pool.reset_range ? parseTime(pool.reset_range.earliest) : parseTime(pool.reset_at);
+      if (t===null){ off.push({short:short, tag:CAL[lang].unknownTag}); return; }
+      if (poolExpired(data,pool,now)){ off.push({short:short, tag:CAL[lang].expiredTag}); return; }
+      events.push({ date:phxKey(t), time:t, cls:urgency(t,now), short:short, title:name,
+        detail:CAL[lang].routine+'：'+describePool(data,pool,lang,now)+' America/Phoenix', upcoming:true });
+    });
+    FORECASTS.forEach(function(f){
+      for (var ms=keyMs(f.start); ms<=keyMs(f.end); ms+=86400000){
+        var k=msKey(ms);
+        events.push({ date:k, time:ms+7*3600000, cls:f.kind==='reconciled'?'reconciled':'forecast',
+          short:f.short[lang], title:f.title[lang],
+          detail:CAL[lang].forecast+' · '+CAL[lang].prob+' '+f.prob+'% · '+f.note[lang],
+          upcoming:f.kind!=='reconciled' && k===f.start, forecast:true });
+      }
+    });
+    return { events:events, off:off };
+  }
+  var calState = {};
+  function renderCalendar(data, now, lang){
+    var root=document.querySelector('[data-calendar-root="'+lang+'"]'); if(!root) return;
+    var c=CAL[lang], built=buildEvents(data,now,lang), today=phxKey(now);
+    if (!calState[lang]) calState[lang]={ y:Number(today.slice(0,4)), m:Number(today.slice(5,7)), selected:null };
+    var st=calState[lang]; root.textContent=''; root.className='cal';
+    root.appendChild(el('h2',null,c.soon));
+    root.appendChild(el('p','muted',c.tz));
+    var cards=el('div','cal-cards');
+    built.events.filter(function(e){return e.upcoming && e.time>now;})
+      .sort(function(a,b){return a.time-b.time;}).slice(0,5).forEach(function(e){
+        var card=el('div','cal-card '+e.cls);
+        card.appendChild(el('b',null,e.short));
+        card.appendChild(el('div',null,countdown(e.time,now,lang)));
+        card.appendChild(el('div','when', e.forecast ? e.date : formatTime(e.time)));
+        cards.appendChild(card);
+      });
+    root.appendChild(cards);
+    var head=el('div','cal-head');
+    var prev=el('button','cal-nav',c.prev); prev.type='button';
+    var next=el('button','cal-nav',c.next); next.type='button';
+    prev.onclick=function(){ st.m--; if(st.m<1){st.m=12;st.y--;} renderCalendar(data,now,lang); };
+    next.onclick=function(){ st.m++; if(st.m>12){st.m=1;st.y++;} renderCalendar(data,now,lang); };
+    head.appendChild(prev); head.appendChild(el('h3',null,c.cal+' · '+c.month(st.y,st.m))); head.appendChild(next);
+    root.appendChild(head);
+    var legend=el('div','cal-legend');
+    c.legend.forEach(function(x){ legend.appendChild(el('span','chip '+x[0],x[1])); });
+    root.appendChild(legend);
+    var grid=el('div','cal-grid'); grid.setAttribute('data-cal-grid',lang);
+    c.dow.forEach(function(d){ grid.appendChild(el('div','cal-dow',d)); });
+    var first=Date.UTC(st.y,st.m-1,1), start=first-new Date(first).getUTCDay()*86400000;
+    var daysInMonth=new Date(Date.UTC(st.y,st.m,0)).getUTCDate();
+    var cellCount=Math.ceil((new Date(first).getUTCDay()+daysInMonth)/7)*7;
+    var detail=el('div','cal-detail'); detail.setAttribute('data-cal-detail',lang); detail.setAttribute('aria-live','polite');
+    function showDetail(k){
+      st.selected=k; detail.textContent='';
+      detail.appendChild(el('strong',null,k+' · America/Phoenix'));
+      var list=built.events.filter(function(e){return e.date===k;});
+      if(!list.length) detail.appendChild(el('p',null,c.none));
+      else { var ul=el('ul'); list.forEach(function(e){ ul.appendChild(el('li',null,e.title+' — '+e.detail)); }); detail.appendChild(ul); }
+      grid.querySelectorAll('.cal-cell').forEach(function(x){ x.classList.toggle('selected',x.getAttribute('data-date')===k); });
+    }
+    for (var i=0;i<cellCount;i++){
+      (function(ms){
+        var k=msKey(ms), d=new Date(ms);
+        var cell=el('div','cal-cell'+(d.getUTCMonth()!==st.m-1?' out':'')+(k===today?' today':''));
+        cell.setAttribute('data-date',k);
+        var btn=el('button','cal-day',String(d.getUTCDate())); btn.type='button';
+        btn.setAttribute('aria-label',k); btn.onclick=function(){showDetail(k);};
+        cell.appendChild(btn);
+        built.events.filter(function(e){return e.date===k;}).forEach(function(e){
+          var chip=el('button','chip '+e.cls,e.short); chip.type='button';
+          chip.title=e.title; chip.onclick=function(){showDetail(k);}; cell.appendChild(chip);
+        });
+        grid.appendChild(cell);
+      })(start+i*86400000);
+    }
+    root.appendChild(grid);
+    detail.appendChild(el('p','muted',c.detail)); root.appendChild(detail);
+    if (st.selected) showDetail(st.selected);
+    root.appendChild(el('h3',null,c.unknown));
+    var unk=el('div','cal-unknown'); unk.setAttribute('data-cal-unknown',lang);
+    built.off.forEach(function(x){ unk.appendChild(el('span','chip muted-chip',x.short+' · '+x.tag)); });
+    root.appendChild(unk);
+    root._showDetail=showDetail;
+  }
   function render(data, now) {
     if (!data || !Array.isArray(data.pools)) throw new Error('invalid usage data');
     ['zh', 'en'].forEach(function (lang) {
@@ -396,6 +631,13 @@
             (lang === 'zh' ? '；最後實讀 ' : '; last read ') + formatTime(pool.last_read_at) + ' America/Phoenix。';
         });
       });
+      /* Tolerate the fallback single 'antigravity' pool: absent buckets read unknown. */
+      document.querySelectorAll('[data-usage-sample^="' + lang + ':"]').forEach(function (el2) {
+        var id = el2.getAttribute('data-usage-sample').slice(lang.length + 1);
+        if (!data.pools.some(function (x) { return x.pool_id === id; }))
+          el2.textContent = (LABELS[lang][id] || [id])[0] + '：' + c.unknown + '。';
+      });
+      renderCalendar(data, now, lang);
     });
   }
   function renderFailure() {
@@ -409,9 +651,11 @@
         td.colSpan = 4; td.textContent = COPY[lang].fail; tr.appendChild(td); tbody.appendChild(tr);
       }
       document.querySelectorAll('[data-usage-sample^="' + lang + ':"]').forEach(function (el) { el.textContent = COPY[lang].fail; });
+      var calRoot = document.querySelector('[data-calendar-root="' + lang + '"]');
+      if (calRoot) calRoot.textContent = COPY[lang].fail;
     });
   }
-  window.ResetCalendar = { describePool: describePool, dataExpired: dataExpired, render: render, renderFailure: renderFailure };
+  window.ResetCalendar = { describePool: describePool, dataExpired: dataExpired, render: render, renderFailure: renderFailure, renderCalendar: renderCalendar, FORECASTS: FORECASTS };
   fetch('./usage-resets.json', { cache: 'no-store', credentials: 'same-origin' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (data) { render(data, Date.now()); })
