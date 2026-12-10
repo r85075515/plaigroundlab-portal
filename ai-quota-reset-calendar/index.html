@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 額度預期重置日曆 — PlAIground Lab | AI Quota Reset Calendar</title>
-<meta name="description" content="Gemini、Grok、Muse、Colab、Flow 的額度重置機制一次看懂：滾動窗、週錨點、餘額制怎麼分，在哪裡看你自己的重置時間。PlAIground Lab 逐池實測追蹤，每週更新。">
+<meta name="description" content="Gemini、Grok、Muse、Colab、Flow 的額度重置機制一次看懂：滾動窗、週錨點、餘額制怎麼分，在哪裡看你自己的重置時間。PlAIground Lab 逐池實測追蹤，每週一對帳更新。">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://plaigroundlab.com/ai-quota-reset-calendar/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="PlAIground Lab">
 <meta property="og:title" content="AI 額度預期重置日曆 — PlAIground Lab">
-<meta property="og:description" content="各家 AI 額度何時重置？滾動窗／週錨點／餘額制逐池拆解＋實測樣本，每週更新。">
+<meta property="og:description" content="各家 AI 額度何時重置？滾動窗／週錨點／餘額制逐池拆解＋實測樣本，每週一對帳更新。">
 <meta property="og:url" content="https://plaigroundlab.com/ai-quota-reset-calendar/">
 <meta property="og:image" content="https://plaigroundlab.com/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Quota Reset Calendar — PlAIground Lab">
-<meta name="twitter:description" content="When does your AI quota reset? Rolling windows, weekly anchors and balances, measured pool by pool. Updated weekly.">
+<meta name="twitter:description" content="When does your AI quota reset? Rolling windows, weekly anchors and balances, measured pool by pool and reconciled on Mondays.">
 <meta name="twitter:image" content="https://plaigroundlab.com/og-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,131 +78,181 @@
 
 <div class="lz">
   <h1>AI 額度什麼時候重置？—— 實測重置日曆</h1>
-  <p class="lede">AI 用到一半跳出「已達上限」，卻不知道要等到幾點、哪一天才恢復？各家的重置規則都不一樣：有的是固定時間、有的是滾動窗、有的是跟著你的訂閱日走。這一頁是 PlAIground Lab 用自己正在使用的帳號，逐池實測追蹤的結果，每週更新。</p>
+  <p class="lede">AI 用到一半跳出「已達上限」，卻不知道要等到幾點、哪一天才恢復？各家的重置規則都不一樣：有的是固定時間、有的是滾動窗、有的是跟著你的訂閱日走。這一頁是 PlAIground Lab 用自己正在使用的帳號，逐池實測追蹤的結果，每週一對帳更新。</p>
   <div class="note"><strong>先講清楚：</strong>下面所有「重置時間」都是<strong>我方帳號的樣本</strong>，不是全球統一時間。你的重置時間取決於你的帳號、訂閱日與時區——每一節都附上「在哪裡看你自己的」步驟，請以你帳號內顯示的為準。</div>
 
-  <h2>一覽表（我方樣本，2026-11-26/27 實讀，美西鳳凰城時間）</h2>
+  <h2>事件型重置預測（v2・預測層）</h2>
+  <p>除了例行重置，供應商還會因為<strong>新模型發布、節日、活動或故障補償</strong>臨時重置或調升額度——這種「事件型重置」其實有跡可循。我們把歷次事件建成事件庫、用同類事件的歷史命中率（基率）推算每筆預測的成功機率，並在預測到期後逐筆公開對帳。</p>
+  <div class="note"><strong>累計命中率：0/1（0%）</strong>（2026-12-10 對帳；命中 ✓／未命中 ✗ 逐筆標示，原始預測不刪改。未預先定義的「前後」不事後放寬來湊命中。）<br><strong>數據來源等級：</strong>xAI／Grok、Google（Gemini＋Antigravity）、Muse 系＝我方第一手追蹤；OpenAI、Anthropic＝公開訊號彙整。</div>
   <div class="table-scroll"><table>
-    <tr><th>池</th><th>機制</th><th>我方樣本重置</th></tr>
-    <tr><td>Gemini App・5 小時窗</td><td>5 小時滾動窗</td><td>2026-11-27 03:07</td></tr>
-    <tr><td>Gemini App・週限</td><td>週錨點（逐帳號）</td><td>2026-12-01 06:07</td></tr>
-    <tr><td>Gemini API</td><td>預付耗用（無重置）</td><td>餘 US$1.03（預付 $5）</td></tr>
-    <tr><td>Grok（SuperGrok 合池）</td><td>週限</td><td>2026-12-02 10:05</td></tr>
-    <tr><td>Grok Bot</td><td>週限（獨立池）</td><td>2026-11-29 09:44</td></tr>
-    <tr><td>Muse／Fleet（7 帳號）</td><td>7 天滾動窗（逐帳號）</td><td>2026-11-27 16:13 ～ 12-03 18:56</td></tr>
-    <tr><td>Colab（AI Pro）</td><td>餘額制＋月入帳</td><td>入帳推算 2026-12-09</td></tr>
-    <tr><td>Flow（AI Pro）</td><td>月點制（錨點＝訂閱日）</td><td>2026-12-22 02:01</td></tr>
+    <tr><th>日期</th><th>供應商</th><th>預測類型</th><th>成功機率</th><th>依據（同類事件基率）</th><th>對帳</th></tr>
+    <tr><td>2026-12-04 前後</td><td>Google（Antigravity）</td><td>例行（週末前）</td><td>55%</td><td>17 筆歷史重置中位間隔 8.4 天、多於週五下午（美西）公告</td><td>✗ 未命中：12-04 無週末前例行重置；最近事件為 12-01 模型／容量調整與 12-05 22:05 UTC 500 萬週活里程碑重置（<a href="https://www.whenreset.fyi/gemini/history" target="_blank" rel="noopener">公告存檔</a>）</td></tr>
+    <tr><td>2026-12-24～26</td><td>Google（Antigravity）</td><td>節日（聖誕）</td><td>60%</td><td>感恩節有具名重置先例（2026-11-26）＋週期基率</td><td>待對帳</td></tr>
+    <tr><td>2026-12-25</td><td>OpenAI（Codex）</td><td>節日（聖誕）</td><td>40%</td><td>2025 年聖誕先例：重置＋上限 2 倍至 1/1（樣本少，機率保守）</td><td>待對帳</td></tr>
+    <tr><td>2026-12-25～31</td><td>Anthropic（Claude）</td><td>節日（聖誕–新年）</td><td>35%</td><td>2025 年聖誕 Pro／Max 2 倍先例 1 筆；感恩節兩年皆無，基率 1/3</td><td>待對帳</td></tr>
+    <tr><td>2026-12-31 前</td><td>Anthropic（Claude）</td><td>任一事件型</td><td>70%</td><td>2026 年核心事件 19 筆，多數月份皆有全域重置</td><td>待對帳</td></tr>
+    <tr><td>2026-12-31 前</td><td>xAI（Grok Bot）</td><td>全體週用量重置</td><td>60%</td><td>2026 年 8–11 月四個月中有三個月發生全體重置</td><td>待對帳</td></tr>
+  </table></div>
+  <h3>事件庫（節錄）</h3>
+  <div class="table-scroll"><table>
+    <tr><th>日期</th><th>供應商</th><th>觸發類型</th><th>重置範圍</th><th>來源</th></tr>
+    <tr><td>2026-12-05</td><td>Google（Antigravity）</td><td>里程碑（500 萬週活）</td><td>Gemini 全體重置</td><td>公開公告（@_mohansolo，22:05 UTC）</td></tr>
+    <tr><td>2026-12-01</td><td>Google（Antigravity）</td><td>模型／容量調整</td><td>Gemini 全體重置</td><td>公開公告（@_mohansolo，06:19 UTC）</td></tr>
+    <tr><td>2026-11-26</td><td>Google（Antigravity）</td><td>節日（感恩節）</td><td>全體重置</td><td>我方實歷＋公開公告（@_mohansolo）</td></tr>
+    <tr><td>2026-11-17</td><td>Google（Antigravity）</td><td>活動（上線週年）</td><td>全模型重置</td><td>公開公告（@_mohansolo）</td></tr>
+    <tr><td>2026-11-09</td><td>xAI（Grok Bot）</td><td>事故補償</td><td>全體週用量重置</td><td>公開公告（@bot）</td></tr>
+    <tr><td>2025-12-25</td><td>OpenAI（Codex）</td><td>節日（聖誕）</td><td>重置＋上限 2 倍至 1/1</td><td>公開追蹤（AgentGid）</td></tr>
+    <tr><td>2025-12-25</td><td>Anthropic（Claude）</td><td>節日（聖誕–新年）</td><td>Pro／Max 上限 2 倍</td><td>官方 X 公告（媒體轉載）</td></tr>
   </table></div>
 
+  <h2>例行重置一覽（我方樣本，America/Phoenix 時間）</h2>
+  <p class="muted" data-usage-meta="zh">正在讀取公開樣本資料…</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>池</th><th>機制</th><th>我方樣本重置</th><th>最後實讀</th></tr></thead>
+    <tbody data-usage-table="zh"><tr><td colspan="4">讀取中…</td></tr></tbody>
+  </table></div>
+  <p class="muted">公開樣本每週一對帳後更新，不是即時儀表板。時間已過或資料太舊時會標示「已過期／待更新」；「未知」代表來源沒有提供絕對重置時間，我們不推算。所有時間都是我方帳號樣本，不是全球統一時間。</p>
+
   <section class="pool"><h3>1. Gemini App（Google AI 訂閱）</h3><dl>
-    <dt>重置機制</dt><dd>雙層。短窗是 <strong>5 小時滾動窗</strong>（用多少、5 小時後逐段回補）；長窗是<strong>週限</strong>，每週在固定錨點重置——錨點因帳號而異，不是全世界統一週一。</dd>
+    <dt>重置機制</dt><dd>雙層。短窗是 <strong>5 小時滾動窗</strong>；長窗是<strong>週限</strong>，每週在逐帳號錨點重置，不是全世界統一週一。短窗時間很快就會過期，請特別留意下方的過期標示。</dd>
     <dt>看你自己的</dt><dd>開 gemini.google.com → 左下設定 → 使用量（Usage）頁，會直接顯示 5 小時窗與週限的已用比例與重置時間。</dd>
-    <dt>我方樣本</dt><dd>2026-11-26 讀取：5 小時窗重置 2026-11-27 03:07；週限重置 2026-12-01 06:07。</dd>
+    <dt>我方樣本</dt><dd><div data-usage-sample="zh:gemini_app_5h">讀取中…</div><div data-usage-sample="zh:gemini_app_weekly">讀取中…</div></dd>
   </dl></section>
 
   <section class="pool"><h3>2. Gemini API（AI Studio）</h3><dl>
-    <dt>重置機制</dt><dd><strong>預付耗用型，沒有週期重置</strong>。先儲值、按用量扣，扣完為止；所謂「月額度」只是帳單月的成本統計，不是會自動回滿的池。</dd>
+    <dt>重置機制</dt><dd><strong>預付耗用型，沒有週期重置</strong>。先儲值、按用量扣；帳單月成本統計不是會自動回滿的池。</dd>
     <dt>看你自己的</dt><dd>AI Studio → Billing 頁，看預付餘額與當月累計成本。</dd>
-    <dt>我方樣本</dt><dd>2026-11-26 讀取：預付 US$5.00，當月成本 US$3.97，餘 US$1.03。</dd>
+    <dt>我方樣本</dt><dd data-usage-sample="zh:gemini_api">讀取中…</dd>
   </dl></section>
 
-  <section class="pool"><h3>3. Grok（SuperGrok：Imagine＋Chat 同池）</h3><dl>
-    <dt>重置機制</dt><dd><strong>週限</strong>。2026-11-18 頁面改版後，Imagine 與 Chat 合併成同一個週池計量，不再分開看兩個數字。</dd>
+  <section class="pool"><h3>3. Grok（Imagine＋Chat 同池）</h3><dl>
+    <dt>重置機制</dt><dd><strong>週限</strong>。Imagine 與 Chat 是同一個共用池，只看合併後的週用量與重置時間。</dd>
     <dt>看你自己的</dt><dd>grok.com → 設定 → 使用量，顯示合併池的已用比例與週重置時間。</dd>
-    <dt>我方樣本</dt><dd>2026-11-26 讀取：週重置 2026-12-02 10:05。</dd>
+    <dt>我方樣本</dt><dd data-usage-sample="zh:grok">讀取中…</dd>
   </dl></section>
 
-  <section class="pool"><h3>4. Grok Bot（對話面，獨立計量）</h3><dl>
-    <dt>重置機制</dt><dd><strong>週限，但與 SuperGrok 是另一個計量池</strong>，重置時間也不同——不要拿 SuperGrok 的時間推 Bot 的時間。</dd>
-    <dt>看你自己的</dt><dd>在 Grok Bot 的使用量顯示處查看（與 SuperGrok 分開列示）。</dd>
-    <dt>我方樣本</dt><dd>2026-11-26 讀取：已用 74%，重置 2026-11-29 09:44。</dd>
+  <section class="pool"><h3>4. Grok Bot</h3><dl>
+    <dt>重置機制</dt><dd>週用量另行列示；若目前來源沒有顯示絕對重置時間，本頁就標未知，<strong>不拿 Grok 共用池的時間推算</strong>。</dd>
+    <dt>看你自己的</dt><dd>在 Grok Bot 的使用量顯示處查看。</dd>
+    <dt>我方樣本</dt><dd data-usage-sample="zh:grok_bot">讀取中…</dd>
   </dl></section>
 
   <section class="pool"><h3>5. Muse（Fleet 帳號）</h3><dl>
-    <dt>重置機制</dt><dd><strong>每帳號獨立的 7 天滾動窗</strong>。每個帳號的錨點不同：同一個團隊裡，A 帳號週二重置、B 帳號週五重置，是常態。</dd>
+    <dt>重置機制</dt><dd><strong>每帳號獨立的 7 天滾動窗</strong>。每個帳號的錨點不同；下方只公開匿名彙總的帳號數與重置區間。</dd>
     <dt>看你自己的</dt><dd>在 Muse 的使用量／儀表板頁看自己帳號的週窗重置時間。</dd>
-    <dt>我方樣本</dt><dd>2026-11-26 讀取，7 個帳號的重置時間散佈在 2026-11-27 16:13 ～ 2026-12-03 18:56 之間——同池不同命，這正是「每帳號獨立錨點」的實證。</dd>
+    <dt>我方樣本</dt><dd data-usage-sample="zh:muse_fleet">讀取中…</dd>
   </dl></section>
 
   <section class="pool"><h3>6. Google Colab（AI Pro）</h3><dl>
-    <dt>重置機制</dt><dd><strong>餘額制＋月度入帳</strong>。運算單位（Compute Units）是餘額，燒多少扣多少、不會每週歸零；AI Pro 每月入帳 200 單位，入帳日跟著你的訂閱日走。</dd>
-    <dt>看你自己的</dt><dd>Colab → Resources 面板看目前餘額與各 GPU 每小時費率。注意：Colab 介面<strong>不顯示</strong>下次入帳日，入帳日要回 Google 訂閱管理頁對自己的訂閱日推算。</dd>
-    <dt>我方樣本</dt><dd>訂閱日為每月 9 日，下一批入帳推算 2026-12-09（<strong>推算值</strong>，Colab 介面無此欄位可核對）；2026-11-26 實讀餘額 148.96 單位。</dd>
+    <dt>重置機制</dt><dd><strong>餘額制＋月度入帳</strong>。運算單位（Compute Units）燒多少扣多少、不會每週歸零；AI Pro 每月入帳 200 單位。</dd>
+    <dt>看你自己的</dt><dd>Colab → Resources 面板看目前餘額與各 GPU 每小時費率。Colab 介面<strong>不顯示</strong>下次入帳日，因此本頁標未知，不用訂閱日推算。</dd>
+    <dt>我方樣本</dt><dd data-usage-sample="zh:colab">讀取中…</dd>
   </dl></section>
 
   <section class="pool"><h3>7. Flow（Google AI Pro 點數）</h3><dl>
-    <dt>重置機制</dt><dd><strong>月點制</strong>，隨 AI Pro 訂閱週期入帳（AI Pro 每月 1,000 點），生成影片逐次扣點；入帳錨點跟著訂閱日走。</dd>
-    <dt>看你自己的</dt><dd>Flow 內個人選單的點數顯示，看目前餘額。</dd>
-    <dt>我方樣本</dt><dd>Flow 執行器 2026-11-26 讀數：餘額 925 點（當輪扣點後），下次重置 2026-12-22 02:01——錨點日 22 日，與我方 AI Pro 訂閱日一致。</dd>
+    <dt>重置機制</dt><dd><strong>月點制</strong>，隨 AI Pro 訂閱週期入帳（AI Pro 每月 1,000 點），生成影片逐次扣點；實際時間以帳號顯示為準。</dd>
+    <dt>看你自己的</dt><dd>Flow 內個人選單的點數顯示。</dd>
+    <dt>我方樣本</dt><dd data-usage-sample="zh:flow">讀取中…</dd>
+  </dl></section>
+
+  <section class="pool"><h3>8. Google Antigravity</h3><dl>
+    <dt>重置機制</dt><dd>模型池有 <strong>5 小時／7 天滾動窗</strong>。目前唯讀來源能確認池狀態與讀取時間，但沒有提供可公開的絕對重置時間；本頁標未知，<strong>不借用 Gemini App 的時間</strong>。</dd>
+    <dt>看你自己的</dt><dd>在 Antigravity 的 quota／usage 顯示查看自己帳號的池狀態。</dd>
+    <dt>我方樣本</dt><dd data-usage-sample="zh:antigravity">讀取中…</dd>
   </dl></section>
 
   <h2>怎麼用這頁</h2>
-  <p>撞到上限先分清是哪種池：滾動窗（等幾小時就回）、週限（等錨點日）、餘額制（等入帳或儲值）。排產／排工作時，把重置錨點寫進行事曆——我們就是這樣讓一組 AI 帳號輪班不空轉的。本頁每週更新一次；機制若經實測有變，會在該節標明修訂日期。</p>
+  <p>撞到上限先分清是哪種池：滾動窗（等幾小時就回）、週限（等錨點日）、餘額制（等入帳或儲值）。排產／排工作時，把重置錨點寫進行事曆——我們就是這樣讓一組 AI 帳號輪班不空轉的。本頁每週一對帳更新一次；機制若經實測有變，會在該節標明修訂日期。</p>
   <p>延伸閱讀：<a href="https://ideal-type.plaigroundlab.com" target="_blank" rel="noopener">ideal-type 理想型生成</a>、<a href="https://blog.plaigroundlab.com/" target="_blank" rel="noopener">AI Geek Blog</a>、<a href="https://plaigroundlab.com/">PlAIground Lab 入口</a>。</p>
 </div>
 
 <div class="le" hidden>
   <h1>When Does Your AI Quota Reset? — A Measured Reset Calendar</h1>
-  <p class="lede">Hit a usage cap mid-task and had no idea when it comes back? Every provider plays by different rules: fixed schedules, rolling windows, or your own subscription date. This page tracks the pools we actually use at PlAIground Lab, measured on our own accounts and updated weekly.</p>
+  <p class="lede">Hit a usage cap mid-task and had no idea when it comes back? Every provider plays by different rules: fixed schedules, rolling windows, or your own subscription date. This page tracks the pools we actually use at PlAIground Lab, measured on our own accounts and reconciled on Mondays.</p>
   <div class="note"><strong>Important:</strong> every reset time below is a <strong>sample from our accounts</strong>, not a global schedule. Your reset depends on your account, subscription date and time zone — each section shows where to check your own.</div>
 
-  <h2>At a glance (our samples, read 2026-11-26/27, America/Phoenix)</h2>
+  <h2>Event-Reset Forecast (v2 prediction layer)</h2>
+  <p>Beyond routine resets, providers also reset or raise quotas around <strong>new model launches, holidays, promotions and outage compensation</strong>. These event-driven resets follow patterns: we log past events, estimate each forecast from the historical hit rate (base rate) of similar events, and publicly reconcile every forecast after its date passes.</p>
+  <div class="note"><strong>Cumulative hit rate: 0/1 (0%)</strong> (reconciled 2026-12-10; each hit ✓ / miss ✗ stays on record and original forecasts are never edited. An undefined “around” window is not widened after the fact to manufacture a hit.)<br><strong>Data source grade:</strong> xAI/Grok, Google (Gemini + Antigravity) and Muse pools = tracked first-hand by us; OpenAI and Anthropic = public-signal aggregation.</div>
   <div class="table-scroll"><table>
-    <tr><th>Pool</th><th>Mechanism</th><th>Our sample reset</th></tr>
-    <tr><td>Gemini App · 5-hour window</td><td>5-hour rolling window</td><td>2026-11-27 03:07</td></tr>
-    <tr><td>Gemini App · weekly</td><td>Weekly anchor (per account)</td><td>2026-12-01 06:07</td></tr>
-    <tr><td>Gemini API</td><td>Prepaid burn-down (no reset)</td><td>US$1.03 left of $5</td></tr>
-    <tr><td>Grok (SuperGrok, one pool)</td><td>Weekly limit</td><td>2026-12-02 10:05</td></tr>
-    <tr><td>Grok Bot</td><td>Weekly limit (separate pool)</td><td>2026-11-29 09:44</td></tr>
-    <tr><td>Muse / Fleet (7 accounts)</td><td>7-day rolling window (per account)</td><td>2026-11-27 16:13 – 12-03 18:56</td></tr>
-    <tr><td>Colab (AI Pro)</td><td>Balance + monthly grant</td><td>Grant est. 2026-12-09</td></tr>
-    <tr><td>Flow (AI Pro)</td><td>Monthly credits (anchor = subscription day)</td><td>2026-12-22 02:01</td></tr>
+    <tr><th>Date</th><th>Provider</th><th>Forecast type</th><th>Success probability</th><th>Basis (base rate of similar events)</th><th>Result</th></tr>
+    <tr><td>Around 2026-12-04</td><td>Google (Antigravity)</td><td>Routine (pre-weekend)</td><td>55%</td><td>17 logged resets, median gap 8.4 days, mostly Friday afternoons (PT)</td><td>✗ Miss: no routine pre-weekend reset on Dec 4; nearest events were the Dec 1 model/capacity reset and the Dec 5 22:05 UTC 5M-weekly-users milestone reset (<a href="https://www.whenreset.fyi/gemini/history" target="_blank" rel="noopener">announcement archive</a>)</td></tr>
+    <tr><td>2026-12-24–26</td><td>Google (Antigravity)</td><td>Holiday (Christmas)</td><td>60%</td><td>Named Thanksgiving reset precedent (2026-11-26) plus weekly cadence</td><td>Pending</td></tr>
+    <tr><td>2026-12-25</td><td>OpenAI (Codex)</td><td>Holiday (Christmas)</td><td>40%</td><td>Christmas 2025 precedent: reset plus 2x limits through Jan 1 (small sample, conservative)</td><td>Pending</td></tr>
+    <tr><td>2026-12-25–31</td><td>Anthropic (Claude)</td><td>Holiday (Christmas–New Year)</td><td>35%</td><td>One Christmas 2025 precedent (Pro/Max 2x); no Thanksgiving event in either year, base rate 1/3</td><td>Pending</td></tr>
+    <tr><td>By 2026-12-31</td><td>Anthropic (Claude)</td><td>Any event-driven</td><td>70%</td><td>19 core events in 2026; most months saw at least one global reset</td><td>Pending</td></tr>
+    <tr><td>By 2026-12-31</td><td>xAI (Grok Bot)</td><td>Global weekly-usage reset</td><td>60%</td><td>Three of the four months Aug–Nov 2026 had a global reset</td><td>Pending</td></tr>
+  </table></div>
+  <h3>Event library (excerpt)</h3>
+  <div class="table-scroll"><table>
+    <tr><th>Date</th><th>Provider</th><th>Trigger type</th><th>Reset scope</th><th>Source</th></tr>
+    <tr><td>2026-12-05</td><td>Google (Antigravity)</td><td>Milestone (5M weekly users)</td><td>Global Gemini reset</td><td>Public post (@_mohansolo, 22:05 UTC)</td></tr>
+    <tr><td>2026-12-01</td><td>Google (Antigravity)</td><td>Model/capacity change</td><td>Global Gemini reset</td><td>Public post (@_mohansolo, 06:19 UTC)</td></tr>
+    <tr><td>2026-11-26</td><td>Google (Antigravity)</td><td>Holiday (Thanksgiving)</td><td>Global reset</td><td>First-hand + public post (@_mohansolo)</td></tr>
+    <tr><td>2026-11-17</td><td>Google (Antigravity)</td><td>Event (anniversary)</td><td>All-model reset</td><td>Public post (@_mohansolo)</td></tr>
+    <tr><td>2026-11-09</td><td>xAI (Grok Bot)</td><td>Outage compensation</td><td>Global weekly-usage reset</td><td>Public post (@bot)</td></tr>
+    <tr><td>2025-12-25</td><td>OpenAI (Codex)</td><td>Holiday (Christmas)</td><td>Reset + 2x limits through Jan 1</td><td>Public tracker (AgentGid)</td></tr>
+    <tr><td>2025-12-25</td><td>Anthropic (Claude)</td><td>Holiday (Christmas–New Year)</td><td>Pro/Max limits 2x</td><td>Official X post (press coverage)</td></tr>
   </table></div>
 
+  <h2>Routine resets at a glance (our samples, America/Phoenix)</h2>
+  <p class="muted" data-usage-meta="en">Loading the public sample data…</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Pool</th><th>Mechanism</th><th>Our sample reset</th><th>Last read</th></tr></thead>
+    <tbody data-usage-table="en"><tr><td colspan="4">Loading…</td></tr></tbody>
+  </table></div>
+  <p class="muted">Public samples are reconciled and updated on Mondays; this is not a live dashboard. Times that have passed, or data that is too old, are marked “Expired / awaiting update.” “Unknown” means the source did not provide an absolute reset time, and we do not extrapolate. All times are samples from our accounts, not a global schedule.</p>
+
   <section class="pool"><h3>1. Gemini App (Google AI plans)</h3><dl>
-    <dt>Mechanism</dt><dd>Two layers — a <strong>5-hour rolling window</strong> (usage refills 5 hours after it's spent) plus a <strong>weekly limit</strong> that resets on an account-specific anchor, not a universal Monday.</dd>
+    <dt>Mechanism</dt><dd>Two layers — a <strong>5-hour rolling window</strong> plus a <strong>weekly limit</strong> on an account-specific anchor, not a universal Monday. The short window expires quickly, so watch for the expiry label below.</dd>
     <dt>Check yours</dt><dd>gemini.google.com → Settings → Usage shows both windows and their reset times.</dd>
-    <dt>Our sample</dt><dd>Read 2026-11-26: 5-hour window reset 2026-11-27 03:07; weekly reset 2026-12-01 06:07.</dd>
+    <dt>Our sample</dt><dd><div data-usage-sample="en:gemini_app_5h">Loading…</div><div data-usage-sample="en:gemini_app_weekly">Loading…</div></dd>
   </dl></section>
 
   <section class="pool"><h3>2. Gemini API (AI Studio)</h3><dl>
-    <dt>Mechanism</dt><dd><strong>Prepaid burn-down — there is no periodic reset.</strong> You top up, usage deducts, that's it. The "monthly" figure is just a billing-month cost tally.</dd>
+    <dt>Mechanism</dt><dd><strong>Prepaid burn-down — there is no periodic reset.</strong> You top up and usage deducts; a billing-month cost tally is not a pool that refills.</dd>
     <dt>Check yours</dt><dd>AI Studio → Billing, for prepaid balance and month-to-date cost.</dd>
-    <dt>Our sample</dt><dd>Read 2026-11-26: US$5.00 prepaid, US$3.97 spent this month, US$1.03 left.</dd>
+    <dt>Our sample</dt><dd data-usage-sample="en:gemini_api">Loading…</dd>
   </dl></section>
 
-  <section class="pool"><h3>3. Grok (SuperGrok: Imagine + Chat, one pool)</h3><dl>
-    <dt>Mechanism</dt><dd><strong>Weekly limit.</strong> Since the 2026-11-18 UI change, Imagine and Chat share a single weekly pool.</dd>
+  <section class="pool"><h3>3. Grok (Imagine + Chat, one pool)</h3><dl>
+    <dt>Mechanism</dt><dd><strong>Weekly limit.</strong> Imagine and Chat share one pool; use the combined weekly usage and reset time.</dd>
     <dt>Check yours</dt><dd>grok.com → Settings → Usage.</dd>
-    <dt>Our sample</dt><dd>Read 2026-11-26: weekly reset 2026-12-02 10:05.</dd>
+    <dt>Our sample</dt><dd data-usage-sample="en:grok">Loading…</dd>
   </dl></section>
 
-  <section class="pool"><h3>4. Grok Bot (separate meter)</h3><dl>
-    <dt>Mechanism</dt><dd><strong>Weekly limit, but a different pool from SuperGrok</strong>, with a different reset time. Don't infer one from the other.</dd>
-    <dt>Check yours</dt><dd>The usage display in Grok Bot (listed separately from SuperGrok).</dd>
-    <dt>Our sample</dt><dd>Read 2026-11-26: 74% used, resets 2026-11-29 09:44.</dd>
+  <section class="pool"><h3>4. Grok Bot</h3><dl>
+    <dt>Mechanism</dt><dd>Weekly usage is displayed separately. If the current source does not show an absolute reset time, this page says unknown and <strong>does not infer it from the shared Grok pool</strong>.</dd>
+    <dt>Check yours</dt><dd>The usage display in Grok Bot.</dd>
+    <dt>Our sample</dt><dd data-usage-sample="en:grok_bot">Loading…</dd>
   </dl></section>
 
   <section class="pool"><h3>5. Muse (Fleet accounts)</h3><dl>
-    <dt>Mechanism</dt><dd><strong>A 7-day rolling window per account.</strong> Anchors differ per account — in one team, one account may reset Tuesday and another Friday.</dd>
+    <dt>Mechanism</dt><dd><strong>A 7-day rolling window per account.</strong> Anchors differ per account; below we publish only an anonymized account count and reset range.</dd>
     <dt>Check yours</dt><dd>Your Muse usage/dashboard page shows your own window.</dd>
-    <dt>Our sample</dt><dd>Read 2026-11-26 across 7 accounts: reset times spread from 2026-11-27 16:13 to 2026-12-03 18:56 — same product, seven different anchors.</dd>
+    <dt>Our sample</dt><dd data-usage-sample="en:muse_fleet">Loading…</dd>
   </dl></section>
 
   <section class="pool"><h3>6. Google Colab (AI Pro)</h3><dl>
-    <dt>Mechanism</dt><dd><strong>Balance + monthly grant.</strong> Compute Units are a balance that burns down (no weekly zeroing); AI Pro grants 200 units monthly, on your subscription date.</dd>
-    <dt>Check yours</dt><dd>Colab → Resources panel for balance and per-GPU rates. Colab does <strong>not</strong> display the next grant date — derive it from your Google subscription date.</dd>
-    <dt>Our sample</dt><dd>Subscription day is the 9th; next grant estimated 2026-12-09 (<strong>estimate</strong> — Colab shows no such field); balance read 2026-11-26: 148.96 units.</dd>
+    <dt>Mechanism</dt><dd><strong>Balance + monthly grant.</strong> Compute Units burn down with no weekly zeroing; AI Pro grants 200 units monthly.</dd>
+    <dt>Check yours</dt><dd>Colab → Resources panel for balance and per-GPU rates. Colab does <strong>not</strong> display the next grant date, so this page says unknown rather than estimating from a subscription date.</dd>
+    <dt>Our sample</dt><dd data-usage-sample="en:colab">Loading…</dd>
   </dl></section>
 
   <section class="pool"><h3>7. Flow (Google AI Pro credits)</h3><dl>
-    <dt>Mechanism</dt><dd><strong>Monthly credits</strong> granted with the AI Pro cycle (1,000/month on AI Pro), spent per generation; the grant anchor follows your subscription date.</dd>
+    <dt>Mechanism</dt><dd><strong>Monthly credits</strong> granted with the AI Pro cycle (1,000/month on AI Pro) and spent per generation; your account display is authoritative.</dd>
     <dt>Check yours</dt><dd>The credits display in Flow's profile menu.</dd>
-    <dt>Our sample</dt><dd>Flow runner read, 2026-11-26: balance 925 credits after that round's spend; next reset 2026-12-22 02:01 — the 22nd, matching our AI Pro subscription day.</dd>
+    <dt>Our sample</dt><dd data-usage-sample="en:flow">Loading…</dd>
+  </dl></section>
+
+  <section class="pool"><h3>8. Google Antigravity</h3><dl>
+    <dt>Mechanism</dt><dd>Model pools use <strong>5-hour / 7-day rolling windows</strong>. Our current read-only source confirms pool status and read time but provides no publishable absolute reset time, so this page says unknown and <strong>does not borrow Gemini App times</strong>.</dd>
+    <dt>Check yours</dt><dd>The quota/usage display in Antigravity for your own account.</dd>
+    <dt>Our sample</dt><dd data-usage-sample="en:antigravity">Loading…</dd>
   </dl></section>
 
   <h2>How to use this page</h2>
-  <p>When you hit a cap, first identify the pool type: rolling window (hours), weekly anchor (days), or balance (top-up/grant). Put your anchors on a calendar — that's how we keep a fleet of AI accounts working in shifts without idle gaps. Updated weekly; if a mechanism changes in our measurements, the section carries a revision date.</p>
+  <p>When you hit a cap, first identify the pool type: rolling window (hours), weekly anchor (days), or balance (top-up/grant). Put your anchors on a calendar — that's how we keep a fleet of AI accounts working in shifts without idle gaps. Reconciled on Mondays; if a mechanism changes in our measurements, the section carries a revision date.</p>
   <p>More from PlAIground Lab: <a href="https://ideal-type.plaigroundlab.com" target="_blank" rel="noopener">Ideal Type</a>, the <a href="https://blog.plaigroundlab.com/" target="_blank" rel="noopener">AI Geek Blog</a>, and the <a href="https://plaigroundlab.com/">portal</a>.</p>
 </div>
 
@@ -216,8 +266,8 @@
       <a href="https://blog.plaigroundlab.com/" target="_blank" rel="noopener">AI Geek Blog</a>
       <a href="https://computequote.plaigroundlab.com/" target="_blank" rel="noopener">ComputeQuote</a>
     </nav>
-    <p class="muted lz">最後更新：2026-11-27（v1）。本頁數據為 PlAIground Lab 自有帳號實測樣本，非各服務商官方公告；重置規則以各服務商最新公告與你的帳號顯示為準。每週更新。</p>
-    <p class="muted le" hidden>Last updated: 2026-11-27 (v1). All figures are samples measured on PlAIground Lab's own accounts, not official provider announcements; always confirm against the provider's latest notice and your own account display. Updated weekly.</p>
+    <p class="muted lz">最後更新：2026-12-10（v2）。本頁數據為 PlAIground Lab 自有帳號實測樣本，非各服務商官方公告；重置規則以各服務商最新公告與你的帳號顯示為準。每週一對帳更新。</p>
+    <p class="muted le" hidden>Last updated: 2026-12-10 (v2). All figures are samples measured on PlAIground Lab's own accounts, not official provider announcements; always confirm against the provider's latest notice and your own account display. Reconciled on Mondays.</p>
   </div>
 </footer>
 <script>
@@ -235,6 +285,137 @@
   document.querySelectorAll('.lang-btn').forEach(function (btn) {
     btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-lang')); });
   });
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var LABELS = {
+    zh: {
+      gemini_app_5h: ['Gemini App・5 小時窗', '5 小時滾動窗'],
+      gemini_app_weekly: ['Gemini App・週限', '週錨點（逐帳號）'],
+      gemini_api: ['Gemini API', '預付耗用（無重置）'],
+      grok: ['Grok（Imagine＋Chat 同池）', '週限'],
+      grok_bot: ['Grok Bot', '週用量（另行列示）'],
+      muse_fleet: ['Muse／Fleet', '7 天滾動窗（逐帳號）'],
+      colab: ['Colab（AI Pro）', '餘額制＋月入帳'],
+      flow: ['Flow（AI Pro）', '月點制'],
+      antigravity: ['Google Antigravity', '5 小時／7 天滾動窗']
+    },
+    en: {
+      gemini_app_5h: ['Gemini App · 5-hour window', '5-hour rolling window'],
+      gemini_app_weekly: ['Gemini App · weekly', 'Weekly anchor (per account)'],
+      gemini_api: ['Gemini API', 'Prepaid burn-down (no reset)'],
+      grok: ['Grok (Imagine + Chat, one pool)', 'Weekly limit'],
+      grok_bot: ['Grok Bot', 'Weekly usage (listed separately)'],
+      muse_fleet: ['Muse / Fleet', '7-day rolling window (per account)'],
+      colab: ['Colab (AI Pro)', 'Balance + monthly grant'],
+      flow: ['Flow (AI Pro)', 'Monthly credits'],
+      antigravity: ['Google Antigravity', '5-hour / 7-day rolling windows']
+    }
+  };
+  var COPY = {
+    zh: { unknown: '未知（來源未提供絕對重置時間）', noReset: '無週期重置（預付耗用）',
+      expired: '已過期／待更新', lastSeen: '上次讀到', dataOld: '資料已過期，待更新',
+      generated: '公開樣本資料產生時間', sample: '我方帳號樣本，非全球統一時間',
+      fail: '公開樣本資料暫時無法讀取；為避免誤導，這裡不顯示舊數字。請稍後再試，或查看你自己帳號的使用量頁。',
+      fleet: function (p) { return p.account_count + ' 個帳號中 ' + p.known_reset_count + ' 個已知重置'; } },
+    en: { unknown: 'Unknown (source did not provide an absolute reset time)', noReset: 'No periodic reset (prepaid burn-down)',
+      expired: 'Expired / awaiting update', lastSeen: 'last read value', dataOld: 'data expired, awaiting update',
+      generated: 'Public sample data generated', sample: 'samples from our accounts, not a global schedule',
+      fail: 'The public sample data could not be loaded. To avoid misleading you, no old figures are shown here; please try again later or check your own account usage page.',
+      fleet: function (p) { return p.known_reset_count + ' known resets across ' + p.account_count + ' accounts'; } }
+  };
+  function parseTime(value) {
+    if (!value) return null;
+    var t = Date.parse(value);
+    return Number.isFinite(t) ? t : null;
+  }
+  function formatTime(value) {
+    var t = typeof value === 'number' ? value : parseTime(value);
+    if (t === null) return '—';
+    var parts = {};
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix', year: 'numeric', month: '2-digit',
+      day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date(t)).forEach(function (x) { parts[x.type] = x.value; });
+    return parts.year + '-' + parts.month + '-' + parts.day + ' ' + parts.hour + ':' + parts.minute;
+  }
+  function dataExpired(data, now) {
+    var generated = parseTime(data && data.generated_at);
+    var hours = Number(data && data.stale_after_hours);
+    if (!Number.isFinite(hours) || hours <= 0) hours = 48;
+    return generated === null || now - generated > hours * 3600000;
+  }
+  function poolExpired(data, pool, now) {
+    if (dataExpired(data, now) || pool.status === 'stale') return true;
+    var hours = Number(data.stale_after_hours) || 48;
+    var last = parseTime(pool.last_read_at);
+    if (last !== null && now - last > hours * 3600000) return true;
+    var reset = parseTime(pool.reset_at);
+    if (reset !== null && reset <= now) return true;
+    if (pool.reset_range) {
+      var earliest = parseTime(pool.reset_range.earliest);
+      if (earliest !== null && earliest <= now) return true;
+    }
+    return false;
+  }
+  function describePool(data, pool, lang, now) {
+    var c = COPY[lang], expired = poolExpired(data, pool, now), value = '';
+    if (pool.status === 'no_reset') value = c.noReset;
+    else if (pool.reset_range && pool.reset_range.earliest && pool.reset_range.latest) {
+      value = c.fleet(pool) + '：' + formatTime(pool.reset_range.earliest) + ' ～ ' + formatTime(pool.reset_range.latest);
+      if (lang === 'en') value = c.fleet(pool) + ': ' + formatTime(pool.reset_range.earliest) + ' – ' + formatTime(pool.reset_range.latest);
+    } else if (pool.reset_at && parseTime(pool.reset_at) !== null) value = formatTime(pool.reset_at);
+    else value = c.unknown;
+    if (!expired) return value;
+    if (pool.status === 'no_reset' || value === c.unknown) return value + '（' + c.dataOld + '）';
+    return c.expired + '（' + c.lastSeen + '：' + value + '）';
+  }
+  function render(data, now) {
+    if (!data || !Array.isArray(data.pools)) throw new Error('invalid usage data');
+    ['zh', 'en'].forEach(function (lang) {
+      var c = COPY[lang];
+      var meta = document.querySelector('[data-usage-meta="' + lang + '"]');
+      if (meta) meta.textContent = c.generated + '：' + formatTime(data.generated_at) +
+        ' America/Phoenix；' + c.sample + (dataExpired(data, now) ? '；' + c.dataOld : '') + '。';
+      var tbody = document.querySelector('[data-usage-table="' + lang + '"]');
+      if (tbody) {
+        tbody.textContent = '';
+        data.pools.forEach(function (pool) {
+          var labels = LABELS[lang][pool.pool_id] || [pool.pool_id, pool.mechanism || '—'];
+          var tr = document.createElement('tr');
+          [labels[0], labels[1], describePool(data, pool, lang, now), formatTime(pool.last_read_at)]
+            .forEach(function (text) { var td = document.createElement('td'); td.textContent = text; tr.appendChild(td); });
+          tbody.appendChild(tr);
+        });
+      }
+      data.pools.forEach(function (pool) {
+        document.querySelectorAll('[data-usage-sample="' + lang + ':' + pool.pool_id + '"]').forEach(function (el) {
+          var labels = LABELS[lang][pool.pool_id] || [pool.pool_id];
+          el.textContent = labels[0] + '：' + describePool(data, pool, lang, now) +
+            (lang === 'zh' ? '；最後實讀 ' : '; last read ') + formatTime(pool.last_read_at) + ' America/Phoenix。';
+        });
+      });
+    });
+  }
+  function renderFailure() {
+    ['zh', 'en'].forEach(function (lang) {
+      var meta = document.querySelector('[data-usage-meta="' + lang + '"]');
+      if (meta) meta.textContent = COPY[lang].fail;
+      var tbody = document.querySelector('[data-usage-table="' + lang + '"]');
+      if (tbody) {
+        tbody.textContent = '';
+        var tr = document.createElement('tr'), td = document.createElement('td');
+        td.colSpan = 4; td.textContent = COPY[lang].fail; tr.appendChild(td); tbody.appendChild(tr);
+      }
+      document.querySelectorAll('[data-usage-sample^="' + lang + ':"]').forEach(function (el) { el.textContent = COPY[lang].fail; });
+    });
+  }
+  window.ResetCalendar = { describePool: describePool, dataExpired: dataExpired, render: render, renderFailure: renderFailure };
+  fetch('./usage-resets.json', { cache: 'no-store', credentials: 'same-origin' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) { render(data, Date.now()); })
+    .catch(renderFailure);
 })();
 </script>
 </body>
