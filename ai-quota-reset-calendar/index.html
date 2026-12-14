@@ -142,7 +142,7 @@
   <details class="detail-data"><summary>詳細資料／對帳紀錄</summary>
   <h2>事件型重置預測（v2・預測層）</h2>
   <p>除了例行重置，供應商還會因為<strong>新模型發布、節日、活動或故障補償</strong>臨時重置或調升額度——這種「事件型重置」其實有跡可循。我們把歷次事件建成事件庫、用同類事件的歷史命中率（基率）推算每筆預測的成功機率，並在預測到期後逐筆公開對帳。</p>
-  <div class="note"><strong>累計命中率：0/1（0%）</strong>（2026-12-10 對帳；命中 ✓／未命中 ✗ 逐筆標示，原始預測不刪改。未預先定義的「前後」不事後放寬來湊命中。）<br><strong>數據來源等級：</strong>xAI／Grok、Google（Gemini＋Antigravity）、Muse 系＝我方第一手追蹤；OpenAI、Anthropic＝公開訊號彙整。</div>
+  <div class="note"><strong>累計命中率：0/1（0%）</strong>（2026-12-14 對帳；命中 ✓／未命中 ✗ 逐筆標示，原始預測不刪改。未預先定義的「前後」不事後放寬來湊命中。）<br><strong>數據來源等級：</strong>xAI／Grok、Google（Gemini＋Antigravity）、Muse 系＝我方第一手追蹤；OpenAI、Anthropic＝公開訊號彙整。</div>
   <div class="table-scroll"><table>
     <tr><th>日期</th><th>供應商</th><th>預測類型</th><th>成功機率</th><th>依據（同類事件基率）</th><th>對帳</th></tr>
     <tr><td>2026-12-04 前後</td><td>Google（Antigravity）</td><td>例行（週末前）</td><td>55%</td><td>17 筆歷史重置中位間隔 8.4 天、多於週五下午（美西）公告</td><td>✗ 未命中：12-04 無週末前例行重置；最近事件為 12-01 模型／容量調整與 12-05 22:05 UTC 500 萬週活里程碑重置（<a href="https://www.whenreset.fyi/gemini/history" target="_blank" rel="noopener">公告存檔</a>）</td></tr>
@@ -155,6 +155,7 @@
   <h3>事件庫（節錄）</h3>
   <div class="table-scroll"><table>
     <tr><th>日期</th><th>供應商</th><th>觸發類型</th><th>重置範圍</th><th>來源</th></tr>
+    <tr><td>2026-12-12</td><td>OpenAI（Codex）</td><td>新模型（GPT-6.3 Astra）</td><td>重置（公告未列方案）</td><td>公開公告（@thsottiaux，04:09 UTC；<a href="https://ailimit.date/codex-reset-history" target="_blank" rel="noopener">追蹤存檔</a>）</td></tr>
     <tr><td>2026-12-05</td><td>Google（Antigravity）</td><td>里程碑（500 萬週活）</td><td>Gemini 全體重置</td><td>公開公告（@_mohansolo，22:05 UTC）</td></tr>
     <tr><td>2026-12-01</td><td>Google（Antigravity）</td><td>模型／容量調整</td><td>Gemini 全體重置</td><td>公開公告（@_mohansolo，06:19 UTC）</td></tr>
     <tr><td>2026-11-26</td><td>Google（Antigravity）</td><td>節日（感恩節）</td><td>全體重置</td><td>我方實歷＋公開公告（@_mohansolo）</td></tr>
@@ -237,7 +238,7 @@
   <details class="detail-data"><summary>Detailed data / reconciliation record</summary>
   <h2>Event-Reset Forecast (v2 prediction layer)</h2>
   <p>Beyond routine resets, providers also reset or raise quotas around <strong>new model launches, holidays, promotions and outage compensation</strong>. These event-driven resets follow patterns: we log past events, estimate each forecast from the historical hit rate (base rate) of similar events, and publicly reconcile every forecast after its date passes.</p>
-  <div class="note"><strong>Cumulative hit rate: 0/1 (0%)</strong> (reconciled 2026-12-10; each hit ✓ / miss ✗ stays on record and original forecasts are never edited. An undefined “around” window is not widened after the fact to manufacture a hit.)<br><strong>Data source grade:</strong> xAI/Grok, Google (Gemini + Antigravity) and Muse pools = tracked first-hand by us; OpenAI and Anthropic = public-signal aggregation.</div>
+  <div class="note"><strong>Cumulative hit rate: 0/1 (0%)</strong> (reconciled 2026-12-14; each hit ✓ / miss ✗ stays on record and original forecasts are never edited. An undefined “around” window is not widened after the fact to manufacture a hit.)<br><strong>Data source grade:</strong> xAI/Grok, Google (Gemini + Antigravity) and Muse pools = tracked first-hand by us; OpenAI and Anthropic = public-signal aggregation.</div>
   <div class="table-scroll"><table>
     <tr><th>Date</th><th>Provider</th><th>Forecast type</th><th>Success probability</th><th>Basis (base rate of similar events)</th><th>Result</th></tr>
     <tr><td>Around 2026-12-04</td><td>Google (Antigravity)</td><td>Routine (pre-weekend)</td><td>55%</td><td>17 logged resets, median gap 8.4 days, mostly Friday afternoons (PT)</td><td>✗ Miss: no routine pre-weekend reset on Dec 4; nearest events were the Dec 1 model/capacity reset and the Dec 5 22:05 UTC 5M-weekly-users milestone reset (<a href="https://www.whenreset.fyi/gemini/history" target="_blank" rel="noopener">announcement archive</a>)</td></tr>
@@ -250,6 +251,7 @@
   <h3>Event library (excerpt)</h3>
   <div class="table-scroll"><table>
     <tr><th>Date</th><th>Provider</th><th>Trigger type</th><th>Reset scope</th><th>Source</th></tr>
+    <tr><td>2026-12-12</td><td>OpenAI (Codex)</td><td>New model (GPT-6.3 Astra)</td><td>Reset (plans not listed)</td><td>Public post (@thsottiaux, 04:09 UTC; <a href="https://ailimit.date/codex-reset-history" target="_blank" rel="noopener">tracker archive</a>)</td></tr>
     <tr><td>2026-12-05</td><td>Google (Antigravity)</td><td>Milestone (5M weekly users)</td><td>Global Gemini reset</td><td>Public post (@_mohansolo, 22:05 UTC)</td></tr>
     <tr><td>2026-12-01</td><td>Google (Antigravity)</td><td>Model/capacity change</td><td>Global Gemini reset</td><td>Public post (@_mohansolo, 06:19 UTC)</td></tr>
     <tr><td>2026-11-26</td><td>Google (Antigravity)</td><td>Holiday (Thanksgiving)</td><td>Global reset</td><td>First-hand + public post (@_mohansolo)</td></tr>
@@ -332,8 +334,8 @@
       <a href="https://blog.plaigroundlab.com/" target="_blank" rel="noopener">AI Geek Blog</a>
       <a href="https://computequote.plaigroundlab.com/" target="_blank" rel="noopener">ComputeQuote</a>
     </nav>
-    <p class="muted lz">最後更新：2026-12-10（v2）。本頁數據為 PlAIground Lab 自有帳號實測樣本，非各服務商官方公告；重置規則以各服務商最新公告與你的帳號顯示為準。每週一對帳更新。</p>
-    <p class="muted le" hidden>Last updated: 2026-12-10 (v2). All figures are samples measured on PlAIground Lab's own accounts, not official provider announcements; always confirm against the provider's latest notice and your own account display. Reconciled on Mondays.</p>
+    <p class="muted lz">最後更新：2026-12-14（v2）。本頁數據為 PlAIground Lab 自有帳號實測樣本，非各服務商官方公告；重置規則以各服務商最新公告與你的帳號顯示為準。每週一對帳更新。</p>
+    <p class="muted le" hidden>Last updated: 2026-12-14 (v2). All figures are samples measured on PlAIground Lab's own accounts, not official provider announcements; always confirm against the provider's latest notice and your own account display. Reconciled on Mondays.</p>
   </div>
 </footer>
 <script>
