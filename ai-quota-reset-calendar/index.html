@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 額度預期重置日曆 — PlAIground Lab | AI Quota Reset Calendar</title>
-<meta name="description" content="Gemini、Grok、Muse、Colab、Flow 的額度重置機制一次看懂：滾動窗、週錨點、餘額制怎麼分，在哪裡看你自己的重置時間。PlAIground Lab 逐池實測追蹤，每週一對帳更新。">
+<meta name="description" content="Gemini、Grok、Muse、Colab、Flow 的額度重置機制一次看懂：滾動窗、週錨點、餘額制怎麼分，在哪裡看你自己的重置時間。PlAIground Lab 逐池實測追蹤，例行資料每小時同步、預測每週一對帳。">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="canonical" href="https://plaigroundlab.com/ai-quota-reset-calendar/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="PlAIground Lab">
 <meta property="og:title" content="AI 額度預期重置日曆 — PlAIground Lab">
-<meta property="og:description" content="各家 AI 額度何時重置？滾動窗／週錨點／餘額制逐池拆解＋實測樣本，每週一對帳更新。">
+<meta property="og:description" content="各家 AI 額度何時重置？滾動窗／週錨點／餘額制逐池拆解＋實測樣本，例行資料每小時同步、預測每週一對帳。">
 <meta property="og:url" content="https://plaigroundlab.com/ai-quota-reset-calendar/">
 <meta property="og:image" content="https://plaigroundlab.com/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Quota Reset Calendar — PlAIground Lab">
-<meta name="twitter:description" content="When does your AI quota reset? Rolling windows, weekly anchors and balances, measured pool by pool and reconciled on Mondays.">
+<meta name="twitter:description" content="When does your AI quota reset? Rolling windows, weekly anchors and balances, measured pool by pool; routine data syncs hourly, forecasts reconciled on Mondays.">
 <meta name="twitter:image" content="https://plaigroundlab.com/og-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,7 +134,7 @@
 
 <div class="lz">
   <h1>AI 額度什麼時候重置？—— 實測重置日曆</h1>
-  <p class="lede">AI 用到一半跳出「已達上限」，卻不知道要等到幾點、哪一天才恢復？各家的重置規則都不一樣：有的是固定時間、有的是滾動窗、有的是跟著你的訂閱日走。這一頁是 PlAIground Lab 用自己正在使用的帳號，逐池實測追蹤的結果，每週一對帳更新。</p>
+  <p class="lede">AI 用到一半跳出「已達上限」，卻不知道要等到幾點、哪一天才恢復？各家的重置規則都不一樣：有的是固定時間、有的是滾動窗、有的是跟著你的訂閱日走。這一頁是 PlAIground Lab 用自己正在使用的帳號，逐池實測追蹤的結果：例行資料每小時自動同步，事件預測每週一對帳。</p>
   <div class="note"><strong>先講清楚：</strong>下面所有「重置時間」都是<strong>我方帳號的樣本</strong>，不是全球統一時間。你的重置時間取決於你的帳號、訂閱日與時區——每一節都附上「在哪裡看你自己的」步驟，請以你帳號內顯示的為準。</div>
 
   <div data-calendar-root="zh"><p class="muted">正在讀取日曆…</p></div>
@@ -171,7 +171,7 @@
     <thead><tr><th>池</th><th>機制</th><th>我方樣本重置</th><th>最後實讀</th></tr></thead>
     <tbody data-usage-table="zh"><tr><td colspan="4">讀取中…</td></tr></tbody>
   </table></div>
-  <p class="muted">公開樣本每週一對帳後更新，不是即時儀表板。時間已過或資料太舊時會標示「已過期／待更新」；「未知」代表來源沒有提供絕對重置時間，我們不推算。所有時間都是我方帳號樣本，不是全球統一時間。</p>
+  <p class="muted">例行樣本每小時自動同步（各池讀取時間見資料本身），事件預測每週一對帳；不是秒級即時儀表板。時間已過或資料太舊時會標示「已過期／待更新」；「未知」代表來源沒有提供絕對重置時間，我們不推算。所有時間都是我方帳號樣本，不是全球統一時間。</p>
 
   </details>
 
@@ -224,7 +224,7 @@
   </dl></section>
 
   <h2>怎麼用這頁</h2>
-  <p>撞到上限先分清是哪種池：滾動窗（等幾小時就回）、週限（等錨點日）、餘額制（等入帳或儲值）。排產／排工作時，把重置錨點寫進行事曆——我們就是這樣讓一組 AI 帳號輪班不空轉的。本頁每週一對帳更新一次；機制若經實測有變，會在該節標明修訂日期。</p>
+  <p>撞到上限先分清是哪種池：滾動窗（等幾小時就回）、週限（等錨點日）、餘額制（等入帳或儲值）。排產／排工作時，把重置錨點寫進行事曆——我們就是這樣讓一組 AI 帳號輪班不空轉的。本頁例行資料每小時同步、預測每週一對帳；機制若經實測有變，會在該節標明修訂日期。</p>
   <p>延伸閱讀：<a href="https://ideal-type.plaigroundlab.com" target="_blank" rel="noopener">ideal-type 理想型生成</a>、<a href="https://blog.plaigroundlab.com/" target="_blank" rel="noopener">AI Geek Blog</a>、<a href="https://plaigroundlab.com/">PlAIground Lab 入口</a>。</p>
 </div>
 
@@ -267,7 +267,7 @@
     <thead><tr><th>Pool</th><th>Mechanism</th><th>Our sample reset</th><th>Last read</th></tr></thead>
     <tbody data-usage-table="en"><tr><td colspan="4">Loading…</td></tr></tbody>
   </table></div>
-  <p class="muted">Public samples are reconciled and updated on Mondays; this is not a live dashboard. Times that have passed, or data that is too old, are marked “Expired / awaiting update.” “Unknown” means the source did not provide an absolute reset time, and we do not extrapolate. All times are samples from our accounts, not a global schedule.</p>
+  <p class="muted">Routine samples sync automatically every hour (per-pool read times are in the data); event forecasts are reconciled on Mondays. This is not a second-by-second live dashboard. Times that have passed, or data that is too old, are marked “Expired / awaiting update.” “Unknown” means the source did not provide an absolute reset time, and we do not extrapolate. All times are samples from our accounts, not a global schedule.</p>
 
   </details>
 
@@ -320,7 +320,7 @@
   </dl></section>
 
   <h2>How to use this page</h2>
-  <p>When you hit a cap, first identify the pool type: rolling window (hours), weekly anchor (days), or balance (top-up/grant). Put your anchors on a calendar — that's how we keep a fleet of AI accounts working in shifts without idle gaps. Reconciled on Mondays; if a mechanism changes in our measurements, the section carries a revision date.</p>
+  <p>When you hit a cap, first identify the pool type: rolling window (hours), weekly anchor (days), or balance (top-up/grant). Put your anchors on a calendar — that's how we keep a fleet of AI accounts working in shifts without idle gaps. Routine data syncs hourly and forecasts are reconciled on Mondays; if a mechanism changes in our measurements, the section carries a revision date.</p>
   <p>More from PlAIground Lab: <a href="https://ideal-type.plaigroundlab.com" target="_blank" rel="noopener">Ideal Type</a>, the <a href="https://blog.plaigroundlab.com/" target="_blank" rel="noopener">AI Geek Blog</a>, and the <a href="https://plaigroundlab.com/">portal</a>.</p>
 </div>
 
@@ -334,8 +334,8 @@
       <a href="https://blog.plaigroundlab.com/" target="_blank" rel="noopener">AI Geek Blog</a>
       <a href="https://computequote.plaigroundlab.com/" target="_blank" rel="noopener">ComputeQuote</a>
     </nav>
-    <p class="muted lz">最後更新：2026-12-14（v2）。本頁數據為 PlAIground Lab 自有帳號實測樣本，非各服務商官方公告；重置規則以各服務商最新公告與你的帳號顯示為準。每週一對帳更新。</p>
-    <p class="muted le" hidden>Last updated: 2026-12-14 (v2). All figures are samples measured on PlAIground Lab's own accounts, not official provider announcements; always confirm against the provider's latest notice and your own account display. Reconciled on Mondays.</p>
+    <p class="muted lz">預測對帳：2026-12-14（v2）。本頁數據為 PlAIground Lab 自有帳號實測樣本，非各服務商官方公告；重置規則以各服務商最新公告與你的帳號顯示為準。例行資料每小時同步、預測每週一對帳。</p>
+    <p class="muted le" hidden>Forecasts reconciled: 2026-12-14 (v2). All figures are samples measured on PlAIground Lab's own accounts, not official provider announcements; always confirm against the provider's latest notice and your own account display. Routine data syncs hourly; forecasts reconciled on Mondays.</p>
   </div>
 </footer>
 <script>
