@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "timezone": "America/Phoenix",
-  "generated_at": "2026-12-21T10:50:00-07:00",
+  "generated_at": "2026-12-21T11:50:00-07:00",
   "stale_after_hours": 48,
   "note": "Samples from PlAIground Lab's own accounts, not global schedules. Unknown means the source did not provide a reset time; nothing is extrapolated.",
   "pools": [
@@ -26,7 +26,7 @@
       "mechanism": "prepaid_burn_down",
       "reset_at": null,
       "status": "no_reset",
-      "last_read_at": "2026-12-21T10:46:00-07:00",
+      "last_read_at": "2026-12-21T11:46:00-07:00",
       "source_label": "PlAIground Lab measured sample (own accounts)"
     },
     {
@@ -50,7 +50,7 @@
       "mechanism": "rolling_7d_per_account",
       "reset_at": null,
       "status": "known",
-      "last_read_at": "2026-12-21T10:39:00-07:00",
+      "last_read_at": "2026-12-21T11:39:00-07:00",
       "source_label": "PlAIground Lab measured sample (own accounts)",
       "account_count": 8,
       "known_reset_count": 7,
@@ -64,7 +64,7 @@
       "mechanism": "balance_monthly_grant",
       "reset_at": null,
       "status": "unknown",
-      "last_read_at": "2026-12-21T10:46:00-07:00",
+      "last_read_at": "2026-12-21T11:46:00-07:00",
       "source_label": "PlAIground Lab measured sample (own accounts)"
     },
     {
@@ -72,15 +72,15 @@
       "mechanism": "monthly_credits",
       "reset_at": "2026-12-22T02:01:00-07:00",
       "status": "known",
-      "last_read_at": "2026-12-21T10:46:00-07:00",
+      "last_read_at": "2026-12-21T11:46:00-07:00",
       "source_label": "PlAIground Lab measured sample (own accounts)"
     },
     {
       "pool_id": "antigravity_gemini_5h",
       "mechanism": "rolling_5h",
-      "reset_at": "2026-12-21T10:57:56-07:00",
+      "reset_at": "2026-12-21T15:57:56-07:00",
       "status": "known",
-      "last_read_at": "2026-12-21T10:40:00-07:00",
+      "last_read_at": "2026-12-21T11:41:00-07:00",
       "source_label": "PlAIground Lab measured sample (own accounts)"
     },
     {
@@ -88,7 +88,7 @@
       "mechanism": "weekly_anchor",
       "reset_at": "2026-12-26T14:58:00-07:00",
       "status": "known",
-      "last_read_at": "2026-12-21T10:40:00-07:00",
+      "last_read_at": "2026-12-21T11:41:00-07:00",
       "source_label": "PlAIground Lab measured sample (own accounts)"
     },
     {
@@ -96,7 +96,7 @@
       "mechanism": "rolling_5h",
       "reset_at": null,
       "status": "unknown",
-      "last_read_at": "2026-12-21T10:40:00-07:00",
+      "last_read_at": "2026-12-21T11:41:00-07:00",
       "source_label": "PlAIground Lab measured sample (own accounts)"
     },
     {
@@ -104,7 +104,7 @@
       "mechanism": "weekly_anchor",
       "reset_at": "2026-12-24T10:27:21-07:00",
       "status": "known",
-      "last_read_at": "2026-12-21T10:40:00-07:00",
+      "last_read_at": "2026-12-21T11:41:00-07:00",
       "source_label": "PlAIground Lab measured sample (own accounts)"
     }
   ]
