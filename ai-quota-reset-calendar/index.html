@@ -142,21 +142,26 @@
   <details class="detail-data"><summary>詳細資料／對帳紀錄</summary>
   <h2>事件型重置預測（v2・預測層）</h2>
   <p>除了例行重置，供應商還會因為<strong>新模型發布、節日、活動或故障補償</strong>臨時重置或調升額度——這種「事件型重置」其實有跡可循。我們把歷次事件建成事件庫、用同類事件的歷史命中率（基率）推算每筆預測的成功機率，並在預測到期後逐筆公開對帳。</p>
-  <div class="note"><strong>累計命中率：1/2（50%）</strong>（2026-12-24 對帳；命中 ✓／未命中 ✗ 逐筆標示，原始預測不刪改。未預先定義的「前後」不事後放寬來湊命中。證據不足 1 筆（Grok Bot 全體性待證）另列、不進分母。）<br><strong>數據來源等級：</strong>xAI／Grok、Google（Gemini＋Antigravity）、Muse 系＝我方第一手追蹤；OpenAI、Anthropic＝公開訊號彙整。</div>
+  <div class="note"><strong>累計命中率：2/3（67%）</strong>（2026-12-28 對帳；命中 ✓／未命中 ✗ 逐筆標示，原始預測不刪改。未預先定義的「前後」不事後放寬來湊命中。證據不足 1 筆（Grok Bot 全體性待證）另列、不進分母。）<br><strong>數據來源等級：</strong>xAI／Grok、Google（Gemini＋Antigravity）、Muse 系＝我方第一手追蹤；OpenAI、Anthropic＝公開訊號彙整。</div>
   <div class="table-scroll"><table>
     <tr><th>日期</th><th>供應商</th><th>預測類型</th><th>成功機率</th><th>依據（同類事件基率）</th><th>對帳</th></tr>
     <tr><td>2026-12-04 前後</td><td>Google（Antigravity）</td><td>例行（週末前）</td><td>55%</td><td>17 筆歷史重置中位間隔 8.4 天、多於週五下午（美西）公告</td><td>✗ 未命中：12-04 無週末前例行重置；最近事件為 12-01 模型／容量調整與 12-05 22:05 UTC 500 萬週活里程碑重置（<a href="https://www.whenreset.fyi/gemini/history" target="_blank" rel="noopener">公告存檔</a>）</td></tr>
     <tr><td>2026-12-24～26</td><td>Google（Antigravity）</td><td>節日（聖誕）</td><td>60%</td><td>感恩節有具名重置先例（2026-11-26）＋週期基率</td><td>✓ 命中（2026-12-24 對帳）：我方 AGY Gemini Models 週用量於 2026-12-24 20:23 MST 回到 100%，20:34 MST 為 99%，畫面顯示距完全刷新仍有 1 天 18 小時；原定週重置為 2026-12-26 14:58 MST，屬預測窗口 2026-12-24～26 內的週期中額外重置，不是例行週重置（同日 10:27 MST 的 Claude／GPT 重置才是例行）</td></tr>
-    <tr><td>2026-12-25</td><td>OpenAI（Codex）</td><td>節日（聖誕）</td><td>40%</td><td>2025 年聖誕先例：重置＋上限 2 倍至 1/1（樣本少，機率保守）</td><td>待對帳</td></tr>
+    <tr><td>2026-12-25</td><td>OpenAI（Codex）</td><td>節日（聖誕）</td><td>40%</td><td>2025 年聖誕先例：重置＋上限 2 倍至 1/1（樣本少，機率保守）</td><td>✓ 命中：2026-12-25 重置實際發生——@thsottiaux 預告當日 13:00（美西）前落地、14:49 美西（22:49 UTC）確認大致完成，其後 12-26、12-27 再各追加一次節日重置（<a href="https://openmead.com/en/guides/codex-christmas-resets-instant-reset-paused/" target="_blank" rel="noopener">追蹤彙整</a>）。照實註明：2025 年先例中的上限 2 倍今年未出現，命中判定依「聖誕重置」本身。</td></tr>
     <tr><td>2026-12-25～31</td><td>Anthropic（Claude）</td><td>節日（聖誕–新年）</td><td>35%</td><td>2025 年聖誕 Pro／Max 2 倍先例 1 筆；感恩節兩年皆無，基率 1/3</td><td>待對帳</td></tr>
     <tr><td>2026-12-31 前</td><td>Anthropic（Claude）</td><td>任一事件型</td><td>70%</td><td>2026 年核心事件 19 筆，多數月份皆有全域重置</td><td>待對帳</td></tr>
-    <tr><td>2026-12-31 前</td><td>xAI（Grok Bot）</td><td>全體週用量重置</td><td>60%</td><td>2026 年 8–11 月四個月中有三個月發生全體重置</td><td>證據不足（2026-12-21 對帳）：2026-12-17 我方帳號實測一筆提前重置（見事件庫），但查無官方「全體」公告——追蹤指南 2026-12-20 更新仍以 2026-11-09 為最近官方全體重置；不計命中／未命中，2026-12-31 截止前再複查（缺：官方全體公告或多帳號佐證）</td></tr>
+    <tr><td>2026-12-31 前</td><td>xAI（Grok Bot）</td><td>全體週用量重置</td><td>60%</td><td>2026 年 8–11 月四個月中有三個月發生全體重置</td><td>證據不足（2026-12-28 複查）：2026-12-17 我方帳號實測一筆提前重置（見事件庫），但查無官方「全體重置」公告——追蹤站截至 2026-12-28 仍以 2026-11-09 為最近官方全體重置；2026-12-22 @bot 公告的是全體週限額加倍至 2027-01-04，屬限額調升、不是重置，觸發類型不符、不湊命中。不計命中／未命中，2026-12-31 截止時最終判定（缺：官方全體重置公告或多帳號佐證）</td></tr>
   </table></div>
   <h3>事件庫（節錄）</h3>
   <div class="table-scroll"><table>
     <tr><th>日期</th><th>供應商</th><th>觸發類型</th><th>重置範圍</th><th>來源</th></tr>
     <tr><td>2026-12-24</td><td>Google（Antigravity）</td><td>節日（聖誕）／週期中額外重置</td><td>Gemini Models 週用量回到 100%（20:23 MST；20:34 MST 為 99%），距原定 2026-12-26 14:58 MST 週重置仍有 1 天 18 小時</td><td>我方實測（截圖，2026-12-24）</td></tr>
     <tr><td>2026-12-17</td><td>xAI（Grok Bot）</td><td>提前重置（未公告）</td><td>我方帳號週用量重置（是否全體待判定）</td><td>我方實測（截圖，2026-12-17）</td></tr>
+    <tr><td>2026-12-27</td><td>OpenAI（Codex）</td><td>節日後續（聖誕連假第三波）</td><td>重置（16:00 美西觸發）</td><td>公開公告（@thsottiaux）</td></tr>
+    <tr><td>2026-12-26</td><td>OpenAI（Codex）</td><td>節日後續（聖誕連假第二波）</td><td>重置</td><td>公開公告（@thsottiaux）</td></tr>
+    <tr><td>2026-12-25</td><td>OpenAI（Codex）</td><td>節日（聖誕）</td><td>重置（無 2 倍加量）</td><td>公開公告（@thsottiaux，22:49 UTC 確認）</td></tr>
+    <tr><td>2026-12-22</td><td>xAI（Grok Bot）</td><td>節日促銷（限額調升，非重置）</td><td>全體週限額 2 倍至 2027-01-04（已用額度未重置）</td><td>公開公告（@bot，23:02 UTC）</td></tr>
+    <tr><td>2026-12-21</td><td>Anthropic（Claude）</td><td>新模型（Opus 5.6／Sonnet 5.6）＋節日促銷</td><td>用量計半（約 2 倍）至 2027-01-03 16:00 美西＋一次性重置（2026-12-24 到期）</td><td>官方 Help Center（Holiday 2026 usage promotion）</td></tr>
     <tr><td>2026-12-19</td><td>OpenAI（Codex）</td><td>新模型後續（GPT-6.3 Astra 週末）</td><td>重置（公告未列方案）</td><td>公開公告（@thsottiaux，22:21 UTC；<a href="https://aireset.me/codex" target="_blank" rel="noopener">追蹤存檔</a>）</td></tr>
     <tr><td>2026-12-12</td><td>OpenAI（Codex）</td><td>新模型（GPT-6.3 Astra）</td><td>重置（公告未列方案）</td><td>公開公告（@thsottiaux，04:09 UTC；<a href="https://ailimit.date/codex-reset-history" target="_blank" rel="noopener">追蹤存檔</a>）</td></tr>
     <tr><td>2026-12-05</td><td>Google（Antigravity）</td><td>里程碑（500 萬週活）</td><td>Gemini 全體重置</td><td>公開公告（@_mohansolo，22:05 UTC）</td></tr>
@@ -241,21 +246,26 @@
   <details class="detail-data"><summary>Detailed data / reconciliation record</summary>
   <h2>Event-Reset Forecast (v2 prediction layer)</h2>
   <p>Beyond routine resets, providers also reset or raise quotas around <strong>new model launches, holidays, promotions and outage compensation</strong>. These event-driven resets follow patterns: we log past events, estimate each forecast from the historical hit rate (base rate) of similar events, and publicly reconcile every forecast after its date passes.</p>
-  <div class="note"><strong>Cumulative hit rate: 1/2 (50%)</strong> (reconciled 2026-12-24; each hit ✓ / miss ✗ stays on record and original forecasts are never edited. An undefined “around” window is not widened after the fact to manufacture a hit. One forecast is listed separately as insufficient evidence (Grok Bot global scope unproven) and stays out of the denominator.)<br><strong>Data source grade:</strong> xAI/Grok, Google (Gemini + Antigravity) and Muse pools = tracked first-hand by us; OpenAI and Anthropic = public-signal aggregation.</div>
+  <div class="note"><strong>Cumulative hit rate: 2/3 (67%)</strong> (reconciled 2026-12-28; each hit ✓ / miss ✗ stays on record and original forecasts are never edited. An undefined “around” window is not widened after the fact to manufacture a hit. One forecast is listed separately as insufficient evidence (Grok Bot global scope unproven) and stays out of the denominator.)<br><strong>Data source grade:</strong> xAI/Grok, Google (Gemini + Antigravity) and Muse pools = tracked first-hand by us; OpenAI and Anthropic = public-signal aggregation.</div>
   <div class="table-scroll"><table>
     <tr><th>Date</th><th>Provider</th><th>Forecast type</th><th>Success probability</th><th>Basis (base rate of similar events)</th><th>Result</th></tr>
     <tr><td>Around 2026-12-04</td><td>Google (Antigravity)</td><td>Routine (pre-weekend)</td><td>55%</td><td>17 logged resets, median gap 8.4 days, mostly Friday afternoons (PT)</td><td>✗ Miss: no routine pre-weekend reset on Dec 4; nearest events were the Dec 1 model/capacity reset and the Dec 5 22:05 UTC 5M-weekly-users milestone reset (<a href="https://www.whenreset.fyi/gemini/history" target="_blank" rel="noopener">announcement archive</a>)</td></tr>
     <tr><td>2026-12-24–26</td><td>Google (Antigravity)</td><td>Holiday (Christmas)</td><td>60%</td><td>Named Thanksgiving reset precedent (2026-11-26) plus weekly cadence</td><td>✓ Hit (reconciled 2026-12-24): our AGY Gemini Models weekly limit returned to 100% at 2026-12-24 20:23 MST (99% at 20:34 MST), still showing 1 day 18 hours until full refresh; the scheduled weekly reset is 2026-12-26 14:58 MST, so this is a mid-cycle extra reset inside the 2026-12-24–26 forecast window, not the routine weekly reset (the Claude/GPT reset at 10:27 MST the same day was routine)</td></tr>
-    <tr><td>2026-12-25</td><td>OpenAI (Codex)</td><td>Holiday (Christmas)</td><td>40%</td><td>Christmas 2025 precedent: reset plus 2x limits through Jan 1 (small sample, conservative)</td><td>Pending</td></tr>
+    <tr><td>2026-12-25</td><td>OpenAI (Codex)</td><td>Holiday (Christmas)</td><td>40%</td><td>Christmas 2025 precedent: reset plus 2x limits through Jan 1 (small sample, conservative)</td><td>✓ Hit: a reset did land on 2026-12-25 — @thsottiaux announced it for before 1pm PT that day and confirmed it mostly propagated at 14:49 PT (22:49 UTC); further holiday resets followed on Dec 26 and Dec 27 (<a href="https://openmead.com/en/guides/codex-christmas-resets-instant-reset-paused/" target="_blank" rel="noopener">tracker summary</a>). Stated plainly: the 2x-limit part of the 2025 precedent did not recur; the hit rests on the Christmas reset itself.</td></tr>
     <tr><td>2026-12-25–31</td><td>Anthropic (Claude)</td><td>Holiday (Christmas–New Year)</td><td>35%</td><td>One Christmas 2025 precedent (Pro/Max 2x); no Thanksgiving event in either year, base rate 1/3</td><td>Pending</td></tr>
     <tr><td>By 2026-12-31</td><td>Anthropic (Claude)</td><td>Any event-driven</td><td>70%</td><td>19 core events in 2026; most months saw at least one global reset</td><td>Pending</td></tr>
-    <tr><td>By 2026-12-31</td><td>xAI (Grok Bot)</td><td>Global weekly-usage reset</td><td>60%</td><td>Three of the four months Aug–Nov 2026 had a global reset</td><td>Insufficient evidence (reconciled 2026-12-21): an early reset was measured on our own account on 2026-12-17 (see event library), but no official “global” announcement was found — a tracking guide updated 2026-12-20 still lists 2026-11-09 as the latest official global reset; counted as neither hit nor miss, to be rechecked before the 2026-12-31 deadline (missing: an official global announcement or multi-account corroboration)</td></tr>
+    <tr><td>By 2026-12-31</td><td>xAI (Grok Bot)</td><td>Global weekly-usage reset</td><td>60%</td><td>Three of the four months Aug–Nov 2026 had a global reset</td><td>Insufficient evidence (rechecked 2026-12-28): an early reset was measured on our own account on 2026-12-17 (see event library), but no official “global reset” announcement was found — trackers as of 2026-12-28 still list 2026-11-09 as the latest official global reset; the 2026-12-22 @bot announcement doubled weekly limits for all users through 2027-01-04, which is a limit raise, not a reset, so the trigger type does not match and it is not counted as a hit. Counted as neither hit nor miss; final judgment at the 2026-12-31 deadline (missing: an official global reset announcement or multi-account corroboration)</td></tr>
   </table></div>
   <h3>Event library (excerpt)</h3>
   <div class="table-scroll"><table>
     <tr><th>Date</th><th>Provider</th><th>Trigger type</th><th>Reset scope</th><th>Source</th></tr>
     <tr><td>2026-12-24</td><td>Google (Antigravity)</td><td>Holiday (Christmas) / mid-cycle extra reset</td><td>Gemini Models weekly limit refilled to 100% (20:23 MST; 99% at 20:34 MST), with 1 day 18 hours still left before the scheduled 2026-12-26 14:58 MST weekly reset</td><td>First-hand (screenshot, 2026-12-24)</td></tr>
     <tr><td>2026-12-17</td><td>xAI (Grok Bot)</td><td>Early reset (unannounced)</td><td>Weekly-usage reset on our account (global scope pending)</td><td>First-hand (screenshot, 2026-12-17)</td></tr>
+    <tr><td>2026-12-27</td><td>OpenAI (Codex)</td><td>Holiday follow-up (third Christmas-wave reset)</td><td>Reset (triggered 4pm PT)</td><td>Public post (@thsottiaux)</td></tr>
+    <tr><td>2026-12-26</td><td>OpenAI (Codex)</td><td>Holiday follow-up (second Christmas-wave reset)</td><td>Reset</td><td>Public post (@thsottiaux)</td></tr>
+    <tr><td>2026-12-25</td><td>OpenAI (Codex)</td><td>Holiday (Christmas)</td><td>Reset (no 2x limit raise)</td><td>Public post (@thsottiaux, confirmed 22:49 UTC)</td></tr>
+    <tr><td>2026-12-22</td><td>xAI (Grok Bot)</td><td>Holiday promotion (limit raise, not a reset)</td><td>Weekly limits doubled for all users through 2027-01-04 (usage already spent not reset)</td><td>Public post (@bot, 23:02 UTC)</td></tr>
+    <tr><td>2026-12-21</td><td>Anthropic (Claude)</td><td>New models (Opus 5.6 / Sonnet 5.6) + holiday promotion</td><td>Usage counts half (≈2x) through 2027-01-03 4pm PT, plus a one-time reset (expired 2026-12-24)</td><td>Official Help Center (Holiday 2026 usage promotion)</td></tr>
     <tr><td>2026-12-19</td><td>OpenAI (Codex)</td><td>New-model follow-up (GPT-6.3 Astra weekend)</td><td>Reset (plans not listed)</td><td>Public post (@thsottiaux, 22:21 UTC; <a href="https://aireset.me/codex" target="_blank" rel="noopener">tracker archive</a>)</td></tr>
     <tr><td>2026-12-12</td><td>OpenAI (Codex)</td><td>New model (GPT-6.3 Astra)</td><td>Reset (plans not listed)</td><td>Public post (@thsottiaux, 04:09 UTC; <a href="https://ailimit.date/codex-reset-history" target="_blank" rel="noopener">tracker archive</a>)</td></tr>
     <tr><td>2026-12-05</td><td>Google (Antigravity)</td><td>Milestone (5M weekly users)</td><td>Global Gemini reset</td><td>Public post (@_mohansolo, 22:05 UTC)</td></tr>
@@ -340,8 +350,8 @@
       <a href="https://blog.plaigroundlab.com/" target="_blank" rel="noopener">AI Geek Blog</a>
       <a href="https://computequote.plaigroundlab.com/" target="_blank" rel="noopener">ComputeQuote</a>
     </nav>
-    <p class="muted lz">預測對帳：2026-12-24（v2）。本頁數據為 PlAIground Lab 自有帳號實測樣本，非各服務商官方公告；重置規則以各服務商最新公告與你的帳號顯示為準。例行資料每小時同步、預測每週一對帳。</p>
-    <p class="muted le" hidden>Forecasts reconciled: 2026-12-24 (v2). All figures are samples measured on PlAIground Lab's own accounts, not official provider announcements; always confirm against the provider's latest notice and your own account display. Routine data syncs hourly; forecasts reconciled on Mondays.</p>
+    <p class="muted lz">預測對帳：2026-12-28（v2）。本頁數據為 PlAIground Lab 自有帳號實測樣本，非各服務商官方公告；重置規則以各服務商最新公告與你的帳號顯示為準。例行資料每小時同步、預測每週一對帳。</p>
+    <p class="muted le" hidden>Forecasts reconciled: 2026-12-28 (v2). All figures are samples measured on PlAIground Lab's own accounts, not official provider announcements; always confirm against the provider's latest notice and your own account display. Routine data syncs hourly; forecasts reconciled on Mondays.</p>
   </div>
 </footer>
 <script>
@@ -473,10 +483,10 @@
       short:{zh:'AGY 60% ✓',en:'AGY 60% ✓'},
       title:{zh:'Google（Antigravity）節日（聖誕）預測',en:'Google (Antigravity) Christmas forecast'},
       note:{zh:'預測窗口 2026-12-24～26；2026-12-24 對帳：✓ 命中——我方 AGY Gemini Models 週用量回到 100%，距原定 2026-12-26 14:58 MST 週重置仍有 1 天 18 小時，屬週期中額外重置。',en:'Forecast window 2026-12-24–26; reconciled 2026-12-24: ✓ hit — our AGY Gemini Models weekly limit refilled to 100%, with 1 day 18 hours still left before the scheduled 2026-12-26 14:58 MST weekly reset, a mid-cycle extra reset.'} },
-    { start:'2026-12-25', end:'2026-12-25', kind:'window', prob:40,
-      short:{zh:'Codex 40%',en:'Codex 40%'},
+    { start:'2026-12-25', end:'2026-12-25', kind:'reconciled', prob:40,
+      short:{zh:'Codex 40% ✓',en:'Codex 40% ✓'},
       title:{zh:'OpenAI（Codex）節日（聖誕）預測',en:'OpenAI (Codex) Christmas forecast'},
-      note:{zh:'預測日 2026-12-25，待對帳。',en:'Forecast date 2026-12-25, pending.'} },
+      note:{zh:'已對帳：✓ 命中——2026-12-25 重置實際發生（@thsottiaux 22:49 UTC 確認）；2025 年先例的 2 倍加量今年未出現。',en:'Reconciled: ✓ hit — a reset landed on 2026-12-25 (@thsottiaux, confirmed 22:49 UTC); the 2x-limit part of the 2025 precedent did not recur.'} },
     { start:'2026-12-25', end:'2026-12-31', kind:'window', prob:35,
       short:{zh:'Claude 35%',en:'Claude 35%'},
       title:{zh:'Anthropic（Claude）節日（聖誕–新年）預測',en:'Anthropic (Claude) Christmas–New Year forecast'},
@@ -488,7 +498,7 @@
     { start:'2026-12-31', end:'2026-12-31', kind:'deadline', prob:60,
       short:{zh:'Grok Bot 前 60%',en:'Grok Bot by 60%'},
       title:{zh:'xAI（Grok Bot）全體週用量重置預測',en:'xAI (Grok Bot) global weekly-usage reset forecast'},
-      note:{zh:'截止型：2026-12-31 前（只標截止日，不塗滿整月）；2026-12-21 對帳：證據不足——2026-12-17 我方帳號實測提前重置一筆，查無官方全體公告，不計命中／未命中，截止前再複查。',en:'Deadline forecast: by 2026-12-31 (deadline day only, not a month-long window); reconciled 2026-12-21: insufficient evidence — an early reset was measured on our account on 2026-12-17, no official global announcement found, counted as neither hit nor miss, to be rechecked before the deadline.'} }
+      note:{zh:'截止型：2026-12-31 前（只標截止日，不塗滿整月）；2026-12-28 複查：證據不足——2026-12-17 我方帳號實測提前重置一筆，查無官方全體重置公告；2026-12-22 全體週限額加倍屬調升、非重置，不湊命中；不計命中／未命中，截止時最終判定。',en:'Deadline forecast: by 2026-12-31 (deadline day only, not a month-long window); rechecked 2026-12-28: insufficient evidence — an early reset was measured on our account on 2026-12-17, no official global reset announcement found; the 2026-12-22 doubling of weekly limits is a raise, not a reset, and does not count; counted as neither hit nor miss, final judgment at the deadline.'} }
   ];
   var CAL = {
     zh: { soon:'快重置', tz:'時間均為 America/Phoenix；例行時間是我方帳號樣本，預測不是保證。',
